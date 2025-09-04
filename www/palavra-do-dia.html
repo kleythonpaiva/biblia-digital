@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Palavra do Dia</title>
+    <link rel="stylesheet" href="css/palavra-do-dia.css"> <!-- NOVO CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior (Padrão do site) -->
+    <header class="header-padrao">
+        <div class="centered-content-wrapper header-inner">
+            <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Palavra do Dia</h1>
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal da Palavra do Dia -->
+    <div class="palavra-do-dia-container">
+        <h2 id="palavra-do-dia-date" class="palavra-date"></h2>
+        
+        <div class="content-card">
+            <h3 id="palavra-do-dia-title" class="palavra-title">Carregando Palavra...</h3>
+            
+            <div id="palavra-do-dia-image-container" class="palavra-image-container">
+                <!-- A imagem será carregada aqui via JS -->
+                <img id="palavra-do-dia-image" src="" alt="Tema da Palavra" class="palavra-image" style="display: none;">
+            </div>
+
+            <div class="audio-player-wrapper">
+                <audio id="palavra-do-dia-audio-player" controls>
+                    <source id="palavra-do-dia-audio-source" src="" type="audio/ogg">
+                    Seu navegador não suporta o elemento de áudio.
+                </audio>
+            </div>
+            
+            <div class="palavra-text-content">
+                <p id="palavra-do-dia-text"></p>
+            </div>
+        </div>
+
+        <!-- NOVO: Botão de Download de Áudio (para futura implementação) -->
+        <button id="download-palavra-audio-button" class="audio-action-button" title="Baixar pregação para ouvir offline" style="display: none;">
+            <i class="fas fa-download"></i> Baixar Pregação
+        </button>
+        <span id="download-palavra-status" class="download-status"></span>
+    </div>
+
+    <!-- Barra de Navegação Inferior (Padrão do site) -->
+    <footer class="bottom-nav">
+        <div class="centered-content-wrapper footer-inner">
+            <a href="#" class="nav-item" id="nav-item-leitura">
+                <i class="fas fa-book"></i>
+                <span>Leitura</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-item-audio">
+                <i class="fas fa-microphone-alt"></i>
+                <span>Áudio</span>
+            </a>
+            <a href="#" class="nav-item active" id="nav-item-estudo">
+                <i class="fas fa-cube"></i>
+                <span>Estudo</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Link para o JavaScript específico da Palavra do Dia -->
+    <script src="js/palavra-do-dia.js"></script> 
+    <!-- Link para o JavaScript principal (para funções globais como formatTime, loadBibleData, etc.) -->
+    <script src="js/script.js"></script> 
+</body>
+</html>

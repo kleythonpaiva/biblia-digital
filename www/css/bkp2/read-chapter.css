@@ -1,0 +1,517 @@
+/* --- START OF FILE read-chapter.css --- */
+
+/* Estilos para o elemento raiz HTML */
+html {
+    background-color: #1a1a1a; 
+}
+
+/* Estilos básicos para o corpo da página */
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: 100px; /* 60px (header) + 40px (nova info-bar) */
+    padding-bottom: 80px; /* Altura do footer */
+}
+
+/* Pseudo-elemento para a imagem de fundo fixa e desfocada */
+body::before {
+    content: ''; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    /* CAMINHO CORRIGIDO */
+    background-image: url('/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1; 
+}
+
+/* Classe reutilizável para centralizar o conteúdo em uma largura específica em telas maiores */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilos para o Cabeçalho Fixo Superior da Página */
+.header-chapter {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95);
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-chapter .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilos para a Seta de Voltar */
+.back-arrow { 
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.back-arrow:hover {
+    color: #C6A66C; 
+}
+
+/* Estilos para o Título Principal do Cabeçalho */
+.header-chapter h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+/* Estilos para o Botão Home */
+.home-button { 
+    color: #fff;
+    font-size: 1.2em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C;
+}
+
+/* Estilos para a Barra de Navegação de Capítulo/Livro (abaixo do cabeçalho principal) */
+#chapter-navigation-bar {
+    position: fixed; 
+    top: 60px; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95); 
+    color: #fff;
+    z-index: 99;
+    box-sizing: border-box;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.nav-bar-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+    gap: 15px;
+}
+
+.info-icons {
+    display: flex;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.info-icons i {
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #C6A66C; 
+}
+
+/* Estilos para os Dropdowns Customizados (Livro e Capítulo) */
+.custom-dropdown {
+    position: relative; 
+    display: inline-block; 
+    color: #FFFFFF; 
+    font-size: 1.1em; 
+    font-weight: bold; 
+    min-width: 120px; 
+    text-align: center; 
+    flex-grow: 1; 
+}
+
+.custom-dropdown.chapter-dropdown {
+    min-width: 80px; 
+}
+
+.custom-dropdown .dropdown-selected {
+    background-color: #550000; 
+    border: 1px solid #C6A66C; 
+    border-radius: 5px; 
+    padding: 8px 15px; 
+    cursor: pointer; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 10px; 
+    transition: background-color 0.2s ease; 
+    -webkit-user-select: none; 
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.custom-dropdown .dropdown-selected:hover {
+    background-color: #6a0000; 
+}
+
+.custom-dropdown .dropdown-arrow {
+    transition: transform 0.3s ease; 
+}
+
+.custom-dropdown.open .dropdown-arrow {
+    transform: rotate(180deg); 
+}
+
+.custom-dropdown .dropdown-options {
+    display: none; 
+    position: absolute; 
+    background-color: rgba(63, 0, 0, 0.95); 
+    border: 1px solid #C6A66C; 
+    border-radius: 5px; 
+    width: 100%; 
+    max-height: 250px; 
+    overflow-y: auto; 
+    list-style: none; 
+    padding: 0; 
+    margin: 5px 0 0 0; 
+    z-index: 101; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.custom-dropdown.open .dropdown-options {
+    display: block; 
+}
+
+.custom-dropdown .dropdown-options li {
+    padding: 10px 15px; 
+    cursor: pointer; 
+    transition: background-color 0.2s ease; 
+    text-align: left; 
+    color: #FFFFFF; 
+}
+
+.custom-dropdown .dropdown-options li.active-option {
+    background-color: #6a0000; 
+    color: #C6A66C; 
+}
+
+.custom-dropdown .dropdown-options li:hover {
+    background-color: #550000; 
+}
+
+
+/* Estilos para o Container Principal do Conteúdo (Área do Player e Versículos) */
+.content-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 20px 15px; 
+    
+    background-color: rgba(30, 0, 0, 0.95); 
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+    box-sizing: border-box;
+}
+
+/* Estilos para a Seção do Player de Áudio */
+.audio-player-section {
+    padding: 15px 0; 
+    background-color: rgba(66, 13, 4, 0.9); 
+    border-radius: 8px; 
+    margin: 15px 0; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3); 
+    color: #fff; 
+}
+.audio-player-card {
+    display: flex; 
+    flex-wrap: wrap; 
+    align-items: center; 
+    padding: 0 15px; 
+    position: relative; 
+}
+.play-button-container {
+     flex-shrink: 0; 
+     margin-right: 15px; 
+}
+.play-pause-icon {
+    font-size: 3em; 
+    color: #C6A66C; 
+    cursor: pointer; 
+}
+.track-info {
+    flex-grow: 1; 
+    margin-right: 15px; 
+}
+.track-title {
+    font-size: 1.1em; 
+    font-weight: bold; 
+    color: #fff; 
+}
+.track-subtitle {
+    font-size: 0.9em; 
+    color: #ccc; 
+}
+.player-controls {
+    flex-shrink: 0; 
+    font-size: 1.2em; 
+    color: #C6A66C; 
+}
+.player-controls i {
+    margin-left: 15px; 
+    cursor: pointer; 
+}
+#bible-audio { display: none; }
+.progress-bar-area {
+    width: 100%; 
+    padding: 10px 0; 
+    cursor: pointer; 
+    position: relative; 
+}
+.progress-bar-container {
+    width: 100%; 
+    height: 5px; 
+    background-color: #555; 
+    border-radius: 5px; 
+    overflow: hidden; 
+}
+.progress-bar {
+    height: 100%; 
+    width: 0%; 
+    color: #C6A66C; 
+    background-color: #C6A66C; 
+    border-radius: 5px; 
+}
+.time-display {
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.8em; 
+    color: #ccc; 
+    padding: 0 15px; 
+    box-sizing: border-box;
+}
+
+/* Estilos para a Seção do Texto Bíblico */
+.bible-text-section {
+    padding: 15px 0; 
+}
+
+/* Estilos para cada Versículo */
+.verse {
+    background-color: #2c2c2c; 
+    color: #fff; 
+    margin-bottom: 10px; 
+    padding: 10px 15px; 
+    border-radius: 5px; 
+    line-height: 1.6; 
+    cursor: pointer; 
+    border: 1px solid transparent; 
+    transition: background-color 0.2s ease, border-color 0.2s ease; 
+    display: flex; 
+    align-items: flex-start; 
+    position: relative; 
+}
+.verse:hover {
+    background-color: #3a3a3a; 
+}
+.verse-number {
+    font-weight: bold; 
+    color: #C6A66C; 
+    margin-right: 8px; 
+    font-size: 0.9em; 
+    flex-shrink: 0; 
+}
+.verse-text {
+    flex-grow: 1; 
+}
+/* Estilos para o Versículo SELECIONADO/HIGHLIGHTED */
+.verse.highlighted {
+    background-color: rgba(66, 13, 4, 0.8);
+    border-color: #C6A66C; 
+    box-shadow: 0 0 8px rgba(198, 166, 108, 0.3); 
+}
+.verse.highlighted .verse-number {
+     color: #C6A66C; 
+}
+/* Estilos para o Ícone de Marcador do Versículo */
+.verse-bookmark {
+    color: #555; 
+    margin-left: 10px; 
+    cursor: pointer; 
+    font-size: 0.9em; 
+    flex-shrink: 0; 
+}
+.verse.bookmarked .verse-bookmark {
+    color: #C6A66C; 
+}
+
+
+/* Estilos para o Botão Flutuante "Estudar Seleção" */
+.floating-study-button {
+    position: fixed; 
+    bottom: 90px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background: linear-gradient(to bottom, rgba(183, 28, 28, 0.9), rgba(127, 0, 0, 0.9)); 
+    color: white; 
+    border: none; 
+    border-radius: 30px; 
+    padding: 15px 25px; 
+    font-size: 1em; 
+    font-weight: bold; 
+    cursor: pointer; 
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); 
+    display: flex; 
+    align-items: center; 
+    z-index: 100; 
+    white-space: nowrap; 
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.3s ease; 
+}
+.floating-study-button.visible {
+    opacity: 1; 
+    pointer-events: auto; 
+}
+.floating-study-button i {
+    margin-right: 10px; 
+}
+
+/* Estilos para a Barra de Navegação Inferior (Footer Fixo) */
+.bottom-nav {
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 0; 
+    border-top: 1px solid rgba(66, 13, 4, 0.9); 
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3); 
+    z-index: 100; 
+    height: 80px; 
+}
+
+/* Estilos para o wrapper interno do rodapé */
+.bottom-nav .footer-inner {
+    display: flex; 
+    justify-content: space-around; 
+    padding: 10px 15px; 
+    width: 100%; 
+    max-width: 480px; 
+    box-sizing: border-box;
+}
+
+/* Estilos para cada Item de Navegação no Rodapé */
+.nav-item {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-decoration: none; 
+    color: #d7ccc8; 
+    font-size: 0.8em; 
+    font-weight: bold; 
+    padding: 5px; 
+}
+/* Estilos para o ícone dentro do item de navegação */
+.nav-item i {
+    font-size: 1.4em; 
+    margin-bottom: 5px; 
+}
+/* Estilos para o Item de Navegação ATIVO no Rodapé */
+.nav-item.active {
+    color: #C6A66C; 
+}
+
+/* Media Query para Telas Menores (Dispositivos Móveis) */
+@media (max-width: 500px) { /* Aplica estes estilos quando a largura da tela for 500px ou menos */
+    /* Garante que o html/body tenham altura total em mobile para overscroll */
+    html, body {
+        height: 100%;
+    }
+    /* Ajustes de padding para o body em mobile */
+    body { 
+        padding-top: 105px; 
+        padding-bottom: 70px; 
+    }
+    /* Ajustes para o cabeçalho em mobile */
+    .header-chapter { height: 60px; }
+    /* Ajustes para a barra de navegação de capítulo/livro em mobile */
+    #chapter-navigation-bar { top: 60px; height: 40px; }
+
+    /* Ajustes de padding para os wrappers internos em mobile */
+    .header-chapter .header-inner { padding: 10px 15px; }
+    #chapter-navigation-bar .nav-bar-inner { padding: 5px 15px; gap: 10px; }
+    .bottom-nav .footer-inner { padding: 8px 15px; } 
+
+    /* Tamanhos dos botões no cabeçalho em mobile */
+    .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    /* Ajustes de fonte para o título principal em mobile */
+    .header-chapter h1 { font-size: 1.1em; }
+    
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .content-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%; 
+        margin-left: 0; 
+        margin-right: 0;
+        padding-left: 15px; 
+        padding-right: 15px;
+        border-radius: 0; 
+        box-shadow: none; 
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    /* Ajuste de margem vertical para o container de conteúdo em mobile */
+    .content-container { margin-top: 15px; margin-bottom: 15px; }
+
+
+    /* Ajustes para os versículos em mobile */
+    .verse { padding: 8px 12px; }
+    /* Ajustes para o botão flutuante em mobile */
+    .floating-study-button { bottom: 75px; padding: 12px 20px; font-size: 0.9em; }
+    /* Ajustes para a barra de navegação inferior em mobile */
+    .bottom-nav { padding: 0; } 
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+
+    /* Ajustes para os dropdowns em mobile */
+    .custom-dropdown { min-width: 100px; font-size: 1em; }
+    .custom-dropdown.chapter-dropdown { min-width: 70px; }
+    .custom-dropdown .dropdown-selected { padding: 6px 10px; }
+    .custom-dropdown .dropdown-options li { padding: 8px 12px; }
+}
+/* --- END OF FILE read-chapter.css --- */

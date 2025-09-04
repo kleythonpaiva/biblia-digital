@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital</title> <!-- Título será atualizado pelo JS -->
+    <link rel="stylesheet" href="/biblia/css/read-chapter.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior da Página -->
+    <header class="header-chapter">
+        <div class="centered-content-wrapper header-inner">
+            <a href="#" id="back-to-chapters" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1 id="header-chapter-title"></h1> 
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- NOVA BARRA DE NAVEGAÇÃO ENTRE LIVROS E CAPÍTULOS (Fixa) -->
+    <div class="info-bar" id="chapter-navigation-bar">
+        <div class="centered-content-wrapper nav-bar-inner">
+            <div class="custom-dropdown book-dropdown" id="bookDropdown">
+                <div class="dropdown-selected" id="selectedBookDisplay">
+                    <span>Livro</span> 
+                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </div>
+                <ul class="dropdown-options" id="bookOptionsList"></ul>
+            </div>
+
+            <div class="custom-dropdown chapter-dropdown" id="chapterDropdown">
+                <div class="dropdown-selected" id="selectedChapterDisplay">
+                    <span>Cap.</span>
+                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </div>
+                <ul class="dropdown-options" id="chapterOptionsList"></ul>
+            </div>
+
+            <div class="info-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-bookmark"></i>
+            </div>
+        </div>
+    </div>
+    <!-- FIM DA NOVA BARRA DE NAVEGAÇÃO -->
+
+    <!-- Container Principal para o Conteúdo (Player de Áudio e Versículos) -->
+    <div class="content-container">
+
+        <!-- Seção do Player de Áudio (Customizado) -->
+        <div class="audio-player-section">
+            <div class="audio-player-card">
+                <div class="play-button-container">
+                    <i class="fas fa-play-circle play-pause-icon"></i>
+                </div>
+                <div class="track-info">
+                    <div class="track-title" id="audio-track-title">Narração Completa</div>
+                    <div class="track-subtitle">Narração em Português</div>
+                </div>
+                <div class="player-controls">
+                     <i class="fas fa-volume-up volume-icon"></i>
+                     <i class="fas fa-redo-alt loop-icon"></i>
+                     <i class="fas fa-cog settings-icon"></i>
+                </div>
+                 <audio id="bible-audio" type="audio/mpeg"></audio>
+                 <div class="progress-bar-area">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                 </div>
+                 <div class="time-display">
+                     <span class="current-time">0:00</span>
+                     <span class="total-time">0:00</span>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Seção do Texto Bíblico - SERÁ PREENCHIDA PELO JS -->
+        <main class="bible-text-section" id="bible-text-content">
+            <p>Carregando texto do capítulo...</p> 
+        </main>
+
+    </div> <!-- Fim do content-container -->
+
+    <!-- Botão Flutuante "Estudar Seleção" (será mostrado/oculto pelo JS) -->
+    <button class="floating-study-button">
+         <i class="fas fa-book-open"></i> <span class="button-text">Estudar Seleção</span>
+    </button>
+
+    <!-- Barra de Navegação Inferior (Fixa) -->
+    <footer class="bottom-nav">
+         <div class="centered-content-wrapper footer-inner">
+             <a href="#" class="nav-item" id="nav-item-leitura">
+                 <i class="fas fa-book"></i>
+                 <span>Leitura</span>
+             </a>
+             <a href="#" class="nav-item" id="nav-item-audio">
+                 <i class="fas fa-microphone-alt"></i>
+                 <span>Áudio</span>
+             </a>
+             <a href="#" class="nav-item" id="nav-item-estudo"> <!-- Removi o 'active' do HTML, será ativado pelo JS -->
+                 <i class="fas fa-cube"></i>
+                 <span>Estudo</span>
+             </a>
+        </div>
+     </footer>
+
+    <!-- Link para o JavaScript principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>

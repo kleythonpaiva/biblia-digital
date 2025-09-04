@@ -1,0 +1,337 @@
+/* --- START OF FILE annual-day-reading.css --- */
+
+/* Estilos para o elemento raiz HTML */
+html {
+    background-color: #1a1a1a; 
+}
+
+/* Estilos básicos para o corpo da página */
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* Espaçamento superior para cabeçalho fixo */
+    padding-top: 60px; 
+    /* ALTERADO: Espaçamento inferior reduzido drasticamente, pois não há rodapé */
+    padding-bottom: 20px; /* Um pouco de espaço para o conteúdo no final */
+}
+
+/* Pseudo-elemento para a imagem de fundo fixa e desfocada */
+body::before {
+    content: ''; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1; 
+}
+
+/* Classe reutilizável para centralizar o conteúdo em uma largura específica em telas maiores */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilos para o Cabeçalho Fixo Superior da Página */
+.header-annual-day {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95);
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-annual-day .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilos para a Seta de Voltar */
+.back-arrow { 
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.back-arrow:hover {
+    color: #C6A66C; 
+}
+
+/* Estilos para o Título Principal do Cabeçalho */
+.header-annual-day h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+/* Estilos para o Botão Home */
+.home-button { 
+    color: #fff;
+    font-size: 1.2em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C;
+}
+
+
+/* Container Principal para o Conteúdo do Dia Anual */
+.annual-day-content-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+/* Título do Capítulo dentro da Leitura do Dia Anual */
+.annual-chapter-title {
+    font-size: 1.3em;
+    color: #C6A66C; 
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilo para cada verso */
+.verse {
+    background-color: #2c2c2c;
+    color: #fff;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    line-height: 1.6;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.verse:hover {
+    background-color: #3a3a3a;
+}
+
+.verse-number {
+    font-weight: bold;
+    color: #C6A66C; 
+    margin-right: 8px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.verse-text {
+    flex-grow: 1;
+}
+
+/* Estilo para o verso SELECIONADO/HIGHLIGHTED */
+.verse.highlighted {
+    background-color: rgba(66, 13, 4, 0.8);
+    border-color: #C6A66C; 
+    box-shadow: 0 0 8px rgba(198, 166, 108, 0.3); 
+}
+
+.verse.highlighted .verse-number {
+     color: #C6A66C; 
+}
+
+/* Ícone de marcador do verso */
+.verse-bookmark {
+    color: #555;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+ .verse.bookmarked .verse-bookmark {
+    color: #C6A66C; 
+ }
+
+/* Estilos para a Seção e Botão Marcar como Lido */
+.mark-as-read-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px; 
+    margin-top: 10px; 
+    border-top: 1px solid rgba(66, 13, 4, 0.5); 
+}
+
+.mark-button {
+    background-color: #b71c1c;
+    color: #fff;
+    border: 1px solid #C6A66C;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content; 
+}
+
+.mark-button:hover {
+    background-color: #7f0000;
+    box-shadow: 0 0 10px rgba(198, 166, 108, 0.5);
+}
+
+.mark-button.marked {
+    background-color: #4CAF50;
+    border-color: #C6A66C;
+    cursor: default;
+}
+.mark-button.marked:hover {
+    background-color: #4CAF50;
+    box-shadow: none;
+}
+
+.status-message {
+    font-size: 0.9em;
+    color: #ccc;
+    text-align: center;
+}
+.status-message.success {
+    color: #C6A66C; 
+}
+.status-message.error {
+    color: red;
+}
+
+
+/* Botão Flutuante (Este botão pode precisar de um ajuste de bottom agora que o footer saiu) */
+.floating-study-button {
+    position: fixed;
+    /* ALTERADO: Posição mais acima, já que não há rodapé empurrando */
+    bottom: 20px; /* Mais próximo da borda inferior */
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(183, 28, 28, 0.9), rgba(127, 0, 0, 0.9));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.floating-study-button.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.floating-study-button i {
+    margin-right: 10px;
+}
+
+/* REMOVIDO: Barra de Navegação Inferior (Bottom-Nav) */
+/* .bottom-nav { ... } */
+/* .bottom-nav .footer-inner { ... } */
+/* .nav-item { ... } */
+/* .nav-item i { ... } */
+/* .nav-item.active { ... } */
+
+
+/* Media Query */
+@media (max-width: 500px) {
+    html, body {
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        /* ALTERADO: padding-bottom para mobile (sem rodapé) */
+        padding-bottom: 70px; /* Aumentado para dar espaço suficiente para o botão "Marcar como Lido" + espaço extra */
+    }
+    .header-annual-day { height: 60px; }
+    .header-annual-day .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-annual-day h1 { font-size: 1.1em; }
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .annual-day-content-container,
+    .centered-content-wrapper { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .annual-day-content-container { margin-top: 15px; margin-bottom: 15px; }
+
+    /* Ajustes para o botão Marcar como Lido em mobile */
+    .mark-button {
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+
+    /* Ajuste do botão flutuante em mobile */
+    .floating-study-button {
+        bottom: 20px; /* Mantém a posição inferior sem o rodapé */
+        padding: 12px 20px;
+        font-size: 0.9em;
+    }
+}
+/* --- END OF FILE annual-day-reading.css --- */

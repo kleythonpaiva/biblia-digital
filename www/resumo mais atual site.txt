@@ -1,0 +1,101 @@
+Resumo Geral e Funcional do Projeto "Bíblia Digital" (Estado Atual: Agosto 2025 - ATUALIZADO PÓS-QUIZ)
+Este documento serve como um guia abrangente para a estrutura, funcionalidades e operações do seu projeto, permitindo uma gestão eficiente e um entendimento claro para futuras expansões.
+1. Visão Geral e Propósito do Projeto:
+O "Bíblia Digital" é uma aplicação web completa para leitura e estudo da Bíblia (versão Almeida Corrigida Fiel - ACF). Ela oferece acesso ao texto bíblico, funcionalidades de áudio, um plano de leitura anual com acompanhamento de progresso, ferramentas de estudo avançadas com Inteligência Artificial (IA) para análises e devocionais diários, e agora um jogo de perguntas e respostas com rank persistente. A arquitetura é consolidada em uma única VM (Máquina Virtual) rodando em seu datacenter.
+2. Status Atual e Funcionalidades Implementadas:
+Todas as funcionalidades e aspectos visuais abaixo estão completamente implementados, testados e operacionais, operando a partir da sua VM:
+Design Unificado e Responsivo:
+Tema Visual: Tons de vinho profundo, dourado suave (#C6A66C) e cinza/preto, proporcionando uma estética elegante e legível.
+Fundo Fixo: Imagem de pergaminho desfocado (/images/background.jpg) como plano de fundo fixo em todas as páginas, visível através de elementos semi-transparentes.
+Conteúdo Centralizado ("Cards Flutuantes"): A maioria dos conteúdos principais (listas, texto bíblico, seções de estudo, jogo) é exibida em "cards" com max-width: 480px, fundo semi-transparente, cantos arredondados e sombra. Em dispositivos móveis, esses cards se adaptam à largura total da tela.
+Elementos Fixos de Navegação: Cabeçalhos e rodapés fixos, com fundos semi-transparentes que revelam a imagem de fundo, mantendo a consistência visual.
+Módulos Principais do Aplicativo:
+index.html (Splash Screen): Página inicial de boas-vindas.
+selection.html (Menu Principal): Quatro opções principais em um layout de grid 2x2 (cards individuais flutuantes), cada um levando a uma seção do aplicativo: "Leitura Diária", "Estudo Anual Cronológico", "Devocional Diário", "Jogo do Cristão".
+livros.html (Lista de Livros): Exibe todos os livros da Bíblia.
+chapters.html (Lista de Capítulos): Exibe capítulos do livro selecionado.
+read-chapter.html (Leitura de Capítulo):
+Exibe o texto bíblico com seleção de versículos clicável.
+Player de áudio para o capítulo atual.
+Barra de navegação rápida com dropdowns para selecionar qualquer livro/capítulo.
+Botão flutuante "Estudar Seleção" (leva para study.html com versículos selecionados).
+anual.html (Plano de Leitura Anual - Grid de Dias):
+Grade interativa de dias do ano.
+Acompanhamento de Progresso (localStorage): Dias lidos são visualmente marcados (fundo verde, ícone de check dourado), persistindo no navegador local do usuário.
+annual-day-reading.html (Leitura do Dia Anual):
+Exibe leituras específicas de um dia do plano anual (pode incluir múltiplos capítulos).
+Player de Áudio com Playlist: Reproduz automaticamente os áudios de múltiplos capítulos em sequência para a leitura do dia, atualizando o título do player.
+Botão "Marcar como Lido": Salva o progresso no localStorage.
+Sem rodapé nesta página.
+study.html (Estudo Bíblico com IA):
+Recebe versículos selecionados e exibe seus textos completos.
+Ferramentas de IA: "Estudo Simples", "Contexto Histórico", "Análise Detalhada", "Perguntar à IA". Todas chamam o backend para processamento via Google Gemini.
+Respostas da IA são exibidas em áreas expansíveis, limpas de formatação Markdown.
+Cache Persistente (PostgreSQL): As respostas de estudo da IA são armazenadas no banco de dados do backend, garantindo respostas rápidas para consultas repetidas.
+devocional.html (Devocional Diário com IA):
+Gera um devocional diário único (versículo, reflexão, oração) com a IA, consistentemente para o dia.
+Cache Persistente (PostgreSQL): A resposta da IA é armazenada no banco de dados do backend, garantindo que o devocional seja gerado apenas uma vez por dia e servido rapidamente para todos os usuários subsequentes.
+quiz.html (Jogo do Cristão - NOVO):
+Um jogo de perguntas e respostas no estilo "Show do Milhão".
+Fluxo de Jogo: Inicia com tela de nome do jogador, progressão de perguntas contínua até o erro.
+Dificuldade Progressiva: A dificuldade das perguntas aumenta (easy -> hard -> expert) conforme o jogador acerta (consecutiveCorrectAnswers).
+Timer: 40 segundos para responder cada pergunta.
+Ajudas: 50/50, Pular, Ajuda do Público.
+Rank Semanal: Pontuação final é registrada em um rank semanal (reiniciado semanalmente) no PostgreSQL, acessível na tela inicial do jogo.
+musicas.html: Página "Em Construção" (o card foi substituído pelo "Jogo do Cristão").
+3. Arquitetura Técnica e Componentes (Consolidado na sua VM Proxmox/Linux):
+Seu projeto opera em uma arquitetura robusta e centralizada em uma única VM Linux:
+Frontend (Site Estático):
+Tecnologias: HTML5, CSS3, JavaScript (Vanilla JS), Font Awesome.
+Hospedagem: Servidor web Nginx rodando na VM Linux.
+Estrutura de Caminhos: A pasta biblia/ (contendo todos os seus arquivos de site, como index.html, css/, js/, images/, biblialivre.json, annual-plan.json e as pastas de áudio livro/audio/) é a raiz do site no Nginx. Caminhos nos arquivos HTML/CSS/JS NÃO contêm /biblia/.
+Backend (API Node.js):
+Tecnologias: Node.js (v20.x ou v22.x LTS), Express.js, dotenv, pg (driver PostgreSQL), @google/generative-ai (SDK Gemini), PM2 (gerenciador de processos).
+Hospedagem: Rodando na mesma VM que o frontend e o banco de dados, escutando na porta 3000.
+Comunicação Frontend-Backend: A constante BACKEND_BASE_URL nos arquivos js/study.js, js/devocional.js e js/quiz.js é crucial:
+code
+JavaScript
+const BACKEND_BASE_URL = 'https://bibliadigital.kleyton.app.br/api';
+```        *   O Nginx atua como um Reverse Proxy, encaminhando requisições para `https://bibliadigital.kleyton.app.br/api/` internamente para o Node.js (`http://localhost:3000` na própria VM). Esta URL é utilizada para acesso local (via VPN) e online.
+Banco de Dados (Cache de IA e Jogo):
+Tecnologia: PostgreSQL.
+Hospedagem: Rodando na mesma VM que o Backend Node.js.
+Uso:
+Tabela ai_cache: Armazena em cache as respostas da IA (devocionais e análises de estudo).
+Tabela quiz_questions: Armazena o banco de perguntas do jogo (150 perguntas iniciais importadas via script Node.js).
+Tabela player_ranks: Armazena o rank semanal dos jogadores.
+Credenciais de Acesso (no .env do backend):
+code
+Code
+GEMINI_API_KEY="SUA_CHAVE_DA_API_GEMINI_AQUI"
+DATABASE_URL="postgresql://biblia_user:SUA_SENHA_DO_DB_AQUI@localhost:5432/bible_cache_db?sslmode=disable"
+As permissões (CREATE no schema public, SELECT, INSERT, USAGE nas tabelas/sequências) foram ajustadas para o biblia_user.
+Infraestrutura de Rede e Acesso (Seu Datacenter/Proxmox):
+Máquina Virtual (VM): Rodando no Proxmox VE (Ubuntu Server 22.04 LTS), com IP local estático (ex: 192.168.31.97).
+Acesso à VM (para gerenciamento e deploy): Via VPN e SSH/SFTP (porta 12976 ou 22).
+Firewall da VM (UFW): Aberto para SSH, Nginx (HTTP/HTTPS) e porta 3000 (Node.js).
+Endian Firewall (na borda da rede): Redireciona tráfego público (portas 80/443 e porta SSH) para a VM.
+Cloudflare: Gerencia o DNS (apontando bibliadigital.kleyton.app.br para o seu IP público), fornece HTTPS (Full Strict) e otimizações. O Nginx na VM lida com o certificado SSL do Cloudflare Origin.
+4. Comandos Essenciais para Gerenciamento e Atualização:
+A) Gerenciamento de Serviços na VM (via SSH):
+Backend Node.js (PM2):
+pm2 status, pm2 logs backend
+pm2 stop backend, pm2 delete backend, pm2 start server.js --name backend
+pm2 restart backend
+pm2 save (CRUCIAL após start/delete/restart para persistir no boot!)
+Servidor Web Nginx: sudo systemctl restart nginx, sudo nginx -t
+Banco de Dados PostgreSQL: sudo systemctl restart postgresql, sudo -u postgres psql (para comandos SQL).
+B) Deploy / Atualização de Arquivos (Frontend e Backend):
+Transferir Arquivos (SFTP com FileZilla):
+Conecte-se via SFTP (Host: 192.168.31.97, Porta: 22, Usuário: kleyton).
+Frontend: Copie o conteúdo da sua pasta biblia/ local para /var/www/html/biblia/ na VM (sobrescrevendo).
+Backend: Copie o conteúdo da sua pasta biblia-digital-backend/ local para /home/kleyton/backend/ na VM (sobrescrevendo, exceto node_modules/).
+Após transferir arquivos do Frontend: sudo systemctl restart nginx
+Após transferir arquivos do Backend: pm2 restart backend
+C) Limpeza de Cache para Teste (Navegador):
+Sempre use uma nova janela anônima/privada para testar as mudanças no site online.
+Se o localStorage (dias lidos) precisar ser limpo:
+F12 -> "Application" -> "Local Storage" -> seu domínio -> Remova bibleApp_completedDays.
+5. Próximos Passos (Sugestões):
+Implementar a "Biblioteca de Músicas" (musicas.html).
+Adicionar "Notas Pessoais e Destaques" a versículos, utilizando o PostgreSQL para persistência.

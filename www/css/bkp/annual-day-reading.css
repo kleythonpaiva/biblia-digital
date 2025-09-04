@@ -1,0 +1,316 @@
+/* --- START OF FILE annual-day-reading.css --- */
+html {
+    /* NOVO: Define um background escuro para o elemento HTML em si.
+             Isso cobre o "vazio" que aparece em overscroll no mobile. */
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent; /* Permite a visibilidade do body::before */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO */
+    padding-top: 60px; /* Altura do cabeçalho */
+    /* ESPAÇAMENTO PARA A BARRA INFERIOR FIXA */
+    padding-bottom: 80px; /* Altura do rodapé */
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ALTERADO: Caminho absoluto para a imagem de fundo */
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; /* Largura para o conteúdo centralizado */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-annual-day { /* Classe do seu cabeçalho da página anual do dia */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); /* Mesma cor do .annual-day-content-container */
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-annual-day .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Distribui espaço entre itens */
+    padding: 0 15px; /* Padding interno do header */
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.header-annual-day .back-arrow {
+    color: #fff;
+    font-size: 1.5em; /* Tamanho maior para a seta */
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease; /* Efeito hover */
+}
+
+.header-annual-day .back-arrow:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+.header-annual-day h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; /* Ocupa o espaço restante */
+    text-align: center; /* Centraliza o texto */
+}
+
+/* Estilo do Botão Home (ícone de casinha) */
+.home-button {
+    color: #fff;
+    font-size: 1.2em; /* Tamanho menor para a casinha */
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C;
+}
+
+
+/* Container Principal para o Conteúdo do Dia Anual */
+.annual-day-content-container {
+    max-width: 480px; /* Largura para o conteúdo centralizado */
+    margin: 10px auto; 
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95); /* Fundo semi-transparente */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Sombra para o efeito flutuante */
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column; /* Para empilhar os títulos de capítulo e versículos */
+    gap: 15px; /* Espaçamento entre as seções (títulos de capítulo e blocos de versículos) */
+}
+
+/* Título do Capítulo dentro da Leitura do Dia Anual */
+.annual-chapter-title {
+    font-size: 1.3em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+    text-align: center;
+    margin-top: 10px; /* Espaçamento acima do título do capítulo */
+    margin-bottom: 10px; /* Espaçamento abaixo do título do capítulo */
+}
+
+/* Estilo para cada verso (reutilizado de read-chapter.css) */
+.verse {
+    background-color: #2c2c2c;
+    color: #fff;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    line-height: 1.6;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.verse:hover {
+    background-color: #3a3a3a;
+}
+
+.verse-number {
+    font-weight: bold;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+    margin-right: 8px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.verse-text {
+    flex-grow: 1;
+}
+
+/* Estilo para o verso SELECIONADO/HIGHLIGHTED */
+.verse.highlighted {
+    background-color: rgba(66, 13, 4, 0.8);
+    /* ALTERADO: Borda dourada */
+    border-color: #C6A66C; 
+    /* ALTERADO: Sombra com cor dourada */
+    box-shadow: 0 0 8px rgba(198, 166, 108, 0.3); 
+}
+
+.verse.highlighted .verse-number {
+     /* ALTERADO: Cor dourada */
+     color: #C6A66C; 
+}
+
+/* Ícone de marcador do verso */
+.verse-bookmark {
+    color: #555;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+ .verse.bookmarked .verse-bookmark {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+ }
+
+
+/* Botão Flutuante (reutilizado de read-chapter.css) */
+.floating-study-button {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(183, 28, 28, 0.9), rgba(127, 0, 0, 0.9));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.floating-study-button.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.floating-study-button i {
+    margin-right: 10px;
+}
+
+/* Barra de Navegação Inferior (reutilizado de read-chapter.css) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-top: 1px solid rgba(66, 13, 4, 0.9);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    height: 80px;
+}
+
+.bottom-nav .footer-inner {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 15px;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #d7ccc8;
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.nav-item i {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+/* Media Query */
+@media (max-width: 500px) {
+    body { 
+        /* ALTERADO: Ajusta o padding-top para mobile (altura do cabeçalho) */
+        padding-top: 60px; /* Altura do cabeçalho (60px) */
+        padding-bottom: 70px; /* Rodapé em mobile */
+    }
+    .header-annual-day { height: 60px; }
+    .header-annual-day .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .header-annual-day .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-annual-day h1 { font-size: 1.1em; }
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .annual-day-content-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .annual-day-content-container { margin-top: 15px; margin-bottom: 15px; }
+
+    .bottom-nav { padding: 0; } 
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+}
+/* --- END OF FILE annual-day-reading.css --- */

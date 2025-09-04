@@ -1,0 +1,551 @@
+/* --- START OF FILE read-chapter.css --- */
+
+/* Estilos para o elemento raiz HTML */
+html {
+    /* Define um background escuro para o elemento HTML. Isso é crucial para cobrir o
+       "vazio" ou a "borda branca" que pode aparecer em dispositivos móveis ao rolar
+       a página além do limite (efeito de overscroll). */
+    background-color: #1a1a1a; 
+}
+
+/* Estilos básicos para o corpo da página */
+body {
+    height: 100%; /* Garante que o corpo da página ocupe toda a altura da viewport */
+    margin: 0; /* Remove margens padrão do navegador */
+    padding: 0; /* Remove paddings padrão do navegador */
+    font-family: Arial, sans-serif; /* Define a fonte padrão */
+    background-color: transparent; /* Torna o fundo do body transparente para revelar o body::before */
+    color: #fff; /* Cor do texto padrão */
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+    overflow-y: auto; /* Permite rolagem vertical quando o conteúdo excede a altura da tela */
+    -webkit-overflow-scrolling: touch; /* Melhora a rolagem em dispositivos iOS */
+
+    /* Espaçamento total superior para acomodar cabeçalho e barra de navegação de capítulo/livro */
+    padding-top: 100px; /* 60px (header) + 40px (nova info-bar) */
+    /* Espaçamento inferior para acomodar a barra de navegação inferior fixa */
+    padding-bottom: 80px; /* Altura do footer */
+}
+
+/* Pseudo-elemento para a imagem de fundo fixa e desfocada */
+body::before {
+    content: ''; /* Propriedade necessária para pseudo-elementos */
+    position: fixed; /* Fixa o fundo na viewport */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa toda a largura da viewport */
+    height: 100%; /* Ocupa toda a altura da viewport */
+    /* Caminho absoluto da imagem de fundo - Garante que a imagem seja encontrada corretamente */
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover; /* Cobre toda a área do elemento */
+    background-position: center; /* Centraliza a imagem */
+    background-blend-mode: multiply; /* Mescla a imagem com o background-color */
+    background-color: rgba(0, 0, 0, 0.7); /* Adiciona um overlay escuro semi-transparente à imagem */
+    filter: blur(5px); /* Aplica um desfoque à imagem */
+    z-index: -1; /* Garante que o fundo fique atrás de todo o conteúdo da página */
+}
+
+/* Classe reutilizável para centralizar o conteúdo em uma largura específica em telas maiores */
+.centered-content-wrapper {
+    max-width: 480px; /* Largura máxima para o conteúdo centralizado (seu tamanho preferido) */
+    margin: 0 auto; /* Centraliza o elemento horizontalmente (margem 0 em cima/baixo, auto nas laterais) */
+    width: 100%; /* Ocupa a largura total disponível até o max-width */
+    box-sizing: border-box; /* Inclui padding e borda no cálculo da largura/altura total */
+}
+
+/* Estilos para o Cabeçalho Fixo Superior da Página */
+.header-chapter {
+    position: fixed; /* Fixa o cabeçalho no topo da viewport */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa toda a largura da viewport */
+    /* Cor de fundo: Semelhante ao conteúdo centralizado, com 95% de opacidade */
+    background-color: rgba(30, 0, 0, 0.95); 
+    color: #fff; /* Cor do texto padrão no cabeçalho */
+    z-index: 100; /* Garante que o cabeçalho fique acima de outros elementos */
+    box-sizing: border-box;
+    height: 60px; /* Altura fixa do cabeçalho */
+    display: flex; /* Habilita Flexbox */
+    justify-content: center; /* Centraliza o conteúdo interno (.header-inner) */
+    align-items: center; /* Centraliza o conteúdo interno (.header-inner) verticalmente */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Sombra suave na parte inferior do cabeçalho */
+}
+
+/* Estilos para o wrapper interno do cabeçalho (que de fato contém os elementos) */
+.header-chapter .header-inner {
+    display: flex; /* Habilita Flexbox para alinhar a seta, título e botão home */
+    align-items: center; /* Centraliza os itens (seta, título, home) verticalmente */
+    justify-content: space-between; /* Distribui o espaço: seta à esquerda, título centralizado, home à direita */
+    padding: 0 15px; /* Padding interno do wrapper, ajustado para não empurrar muito os botões */
+    width: 100%; /* Ocupa toda a largura do .centered-content-wrapper */
+    height: 100%; /* Ocupa toda a altura do cabeçalho pai */
+}
+
+/* Estilos para a Seta de Voltar */
+.header-chapter .back-arrow {
+    color: #fff; /* Cor branca padrão */
+    font-size: 1.5em; /* Tamanho da seta de voltar */
+    text-decoration: none; /* Remove sublinhado de link */
+    flex-shrink: 0; /* Impede que a seta diminua em telas menores */
+    transition: color 0.2s ease; /* Transição suave para o efeito hover */
+}
+/* Efeito hover para a Seta de Voltar */
+.header-chapter .back-arrow:hover {
+    color: #C6A66C; /* Muda para o dourado suave ao passar o mouse */
+}
+
+/* Estilos para o Título Principal do Cabeçalho */
+.header-chapter h1 {
+    font-size: 1.2em; /* Tamanho da fonte do título */
+    margin: 0; /* Remove margens padrão */
+    flex-grow: 1; /* Permite que o título ocupe o espaço restante no meio dos botões */
+    text-align: center; /* Centraliza o texto dentro do espaço que ele ocupa */
+}
+
+/* Estilos para o Botão Home (ícone de casinha) */
+.home-button {
+    color: #fff; /* Cor branca padrão */
+    font-size: 1.2em; /* Tamanho menor da casinha (comparado à seta de voltar) */
+    text-decoration: none; /* Remove sublinhado de link */
+    flex-shrink: 0; /* Impede que o botão diminua em telas menores */
+    padding: 0 5px; /* Pequeno padding para aumentar a área de clique */
+    transition: color 0.2s ease; /* Transição suave para o efeito hover */
+}
+/* Efeito hover para o Botão Home */
+.home-button:hover {
+    color: #C6A66C; /* Muda para o dourado suave ao passar o mouse */
+}
+
+/* Estilos para a Barra de Navegação de Capítulo/Livro (abaixo do cabeçalho principal) */
+#chapter-navigation-bar {
+    position: fixed; /* Fixa a barra abaixo do cabeçalho principal */
+    top: 60px; /* Alinha abaixo do header (60px de altura) */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa toda a largura da viewport */
+    /* Cor de fundo: Semelhante ao conteúdo centralizado, com 95% de opacidade */
+    background-color: rgba(30, 0, 0, 0.95); 
+    color: #fff; /* Cor do texto padrão na barra */
+    z-index: 99; /* Fica abaixo do cabeçalho principal, mas acima do conteúdo */
+    box-sizing: border-box;
+    height: 40px; /* Altura fixa da barra */
+    display: flex; /* Habilita Flexbox */
+    justify-content: center; /* Centraliza o conteúdo interno (.nav-bar-inner) */
+    align-items: center; /* Centraliza o conteúdo interno (.nav-bar-inner) verticalmente */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Sombra suave na parte inferior da barra */
+}
+
+/* Estilos para o wrapper interno da barra de navegação de capítulo/livro */
+#chapter-navigation-bar .nav-bar-inner {
+    display: flex; /* Habilita Flexbox para alinhar os dropdowns e ícones */
+    justify-content: space-around; /* Distribui o espaço entre os elementos */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    padding: 0 15px; /* Padding interno do wrapper */
+    width: 100%; /* Ocupa toda a largura do .centered-content-wrapper */
+    height: 100%; /* Ocupa toda a altura da barra pai */
+    gap: 15px; /* Espaçamento entre os dropdowns e ícones */
+}
+
+/* Estilos para os Ícones à direita na barra de navegação (Busca, Marcador) */
+#chapter-navigation-bar .info-icons {
+    display: flex; /* Habilita Flexbox */
+    gap: 15px; /* Espaçamento entre os ícones */
+    margin-left: auto; /* Empurra os ícones para a direita */
+}
+/* Estilos para os ícones individuais na barra de navegação */
+#chapter-navigation-bar .info-icons i {
+    font-size: 1.2em; /* Tamanho dos ícones */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    color: #C6A66C; /* Cor dourada suave */
+}
+
+/* Estilos para os Dropdowns Customizados (Livro e Capítulo) */
+.custom-dropdown {
+    position: relative; /* Necessário para posicionar as opções absolutas */
+    display: inline-block; /* Permite que ocupe apenas o espaço necessário */
+    color: #FFFFFF; /* Cor do texto padrão */
+    font-size: 1.1em; /* Tamanho da fonte */
+    font-weight: bold; /* Negrito */
+    min-width: 120px; /* Largura mínima para o dropdown do livro */
+    text-align: center; /* Centraliza o texto */
+    flex-grow: 1; /* Permite que o dropdown cresça para preencher o espaço */
+}
+/* Ajuste de largura mínima para o dropdown de Capítulo */
+.custom-dropdown.chapter-dropdown {
+    min-width: 80px; 
+}
+/* Estilos para o elemento selecionado do dropdown (o que é visível) */
+.custom-dropdown .dropdown-selected {
+    background-color: #550000; /* Fundo vinho */
+    border: 1px solid #C6A66C; /* Borda dourada suave */
+    border-radius: 5px; /* Cantos arredondados */
+    padding: 8px 15px; /* Padding interno */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    display: flex; /* Habilita Flexbox para alinhar texto e seta */
+    justify-content: space-between; /* Distribui espaço entre texto e seta */
+    align-items: center; /* Centraliza verticalmente texto e seta */
+    gap: 10px; /* Espaçamento entre texto e seta */
+    transition: background-color 0.2s ease; /* Transição suave no hover */
+    -webkit-user-select: none; /* Desabilita seleção de texto */
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+/* Efeito hover para o elemento selecionado do dropdown */
+.custom-dropdown .dropdown-selected:hover {
+    background-color: #6a0000; /* Fundo ligeiramente mais escuro no hover */
+}
+/* Estilos para a seta de dropdown */
+.custom-dropdown .dropdown-arrow {
+    transition: transform 0.3s ease; /* Transição suave para a rotação */
+}
+/* Rotação da seta quando o dropdown está aberto */
+.custom-dropdown.open .dropdown-arrow {
+    transform: rotate(180deg); 
+}
+/* Estilos para a lista de opções do dropdown */
+.custom-dropdown .dropdown-options {
+    display: none; /* Esconde a lista por padrão */
+    position: absolute; /* Posiciona a lista de opções sobre o conteúdo */
+    background-color: rgba(63, 0, 0, 0.95); /* Fundo da lista com transparência */
+    border: 1px solid #C6A66C; /* Borda dourada suave */
+    border-radius: 5px; /* Cantos arredondados */
+    width: 100%; /* Ocupa a largura total do elemento selecionado */
+    max-height: 250px; /* Altura máxima com barra de rolagem */
+    overflow-y: auto; /* Habilita rolagem vertical se a lista for longa */
+    list-style: none; /* Remove marcadores de lista */
+    padding: 0; /* Remove padding padrão */
+    margin: 5px 0 0 0; /* Margem superior para separar do elemento selecionado */
+    z-index: 101; /* Garante que fique acima de tudo */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+}
+/* Mostra a lista de opções quando o dropdown está aberto */
+.custom-dropdown.open .dropdown-options {
+    display: block; 
+}
+/* Estilos para cada item da lista de opções */
+.custom-dropdown .dropdown-options li {
+    padding: 10px 15px; /* Padding interno */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    transition: background-color 0.2s ease; /* Transição suave no hover */
+    text-align: left; /* Alinha o texto à esquerda */
+    color: #FFFFFF; /* Cor do texto */
+}
+/* Estilos para o item ativo (selecionado) na lista de opções */
+.custom-dropdown .dropdown-options li.active-option {
+    background-color: #6a0000; /* Fundo ligeiramente mais escuro para o ativo */
+    color: #C6A66C; /* Texto dourado suave para o ativo */
+}
+/* Efeito hover para os itens da lista de opções */
+.custom-dropdown .dropdown-options li:hover {
+    background-color: #550000; /* Fundo ligeiramente mais escuro no hover */
+}
+
+
+/* Estilos para o Container Principal do Conteúdo (Área do Player e Versículos) */
+.content-container {
+    max-width: 480px; /* Largura máxima do conteúdo centralizado (seu tamanho preferido) */
+    margin: 10px auto; /* Margem superior reduzida para aproximar do cabeçalho/nav bar */
+    padding: 20px 15px; /* Padding interno do container */
+    
+    background-color: rgba(30, 0, 0, 0.95); /* Fundo semi-transparente do "card" */
+    border-radius: 12px; /* Cantos arredondados */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Sombra para o efeito flutuante */
+    box-sizing: border-box;
+}
+
+/* Estilos para a Seção do Player de Áudio */
+.audio-player-section {
+    padding: 15px 0; /* Padding interno */
+    background-color: rgba(66, 13, 4, 0.9); /* Fundo vinho mais escuro */
+    border-radius: 8px; /* Cantos arredondados */
+    margin: 15px 0; /* Margem externa */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3); /* Sombra */
+    color: #fff; /* Cor do texto */
+}
+/* Estilos para o Card do Player de Áudio */
+.audio-player-card {
+    display: flex; /* Habilita Flexbox */
+    flex-wrap: wrap; /* Permite que os itens quebrem linha */
+    align-items: center; /* Centraliza itens verticalmente */
+    padding: 0 15px; /* Padding horizontal */
+    position: relative; /* Para posicionamento interno */
+}
+/* Estilos para o Container do Botão Play/Pause */
+.play-button-container {
+     flex-shrink: 0; /* Impede que diminua */
+     margin-right: 15px; /* Espaçamento à direita */
+}
+/* Estilos para o Ícone Play/Pause */
+.play-pause-icon {
+    font-size: 3em; /* Tamanho do ícone */
+    color: #C6A66C; /* Cor dourada suave */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+}
+/* Estilos para as Informações da Faixa (Título e Subtítulo) */
+.track-info {
+    flex-grow: 1; /* Permite que ocupe o espaço restante */
+    margin-right: 15px; /* Espaçamento à direita */
+}
+/* Estilos para o Título da Faixa (Narração Completa) */
+.track-title {
+    font-size: 1.1em; /* Tamanho da fonte */
+    font-weight: bold; /* Negrito */
+    color: #fff; /* Cor branca */
+}
+/* Estilos para o Subtítulo da Faixa (Narração em Português) */
+.track-subtitle {
+    font-size: 0.9em; /* Tamanho da fonte */
+    color: #ccc; /* Cor cinza clara */
+}
+/* Estilos para os Controles do Player (Volume, Loop, Configurações) */
+.player-controls {
+    flex-shrink: 0; /* Impede que diminua */
+    font-size: 1.2em; /* Tamanho da fonte */
+    color: #C6A66C; /* Cor dourada suave */
+}
+/* Estilos para os ícones de controle individuais */
+.player-controls i {
+    margin-left: 15px; /* Espaçamento à esquerda */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+}
+/* Oculta o elemento <audio> nativo */
+#bible-audio { display: none; }
+/* Estilos para a Área da Barra de Progresso */
+.progress-bar-area {
+    width: 100%; /* Ocupa toda a largura */
+    padding: 10px 0; /* Padding vertical */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    position: relative; /* Para posicionar a barra interna */
+}
+/* Estilos para o Container da Barra de Progresso */
+.progress-bar-container {
+    width: 100%; /* Ocupa toda a largura */
+    height: 5px; /* Altura da barra */
+    background-color: #555; /* Fundo da barra */
+    border-radius: 5px; /* Cantos arredondados */
+    overflow: hidden; /* Esconde o que transborda (para a barra de preenchimento) */
+}
+/* Estilos para a Barra de Progresso (preenchimento) */
+.progress-bar {
+    height: 100%; /* Ocupa toda a altura do container */
+    width: 0%; /* Começa com largura zero (preenchido pelo JS) */
+    color: #C6A66C; /* Cor dourada suave */
+    background-color: #C6A66C; /* Cor dourada suave */
+    border-radius: 5px; /* Cantos arredondados */
+}
+/* Estilos para a Exibição de Tempo (Atual e Total) */
+.time-display {
+    width: 100%; /* Ocupa toda a largura */
+    display: flex; /* Habilita Flexbox */
+    justify-content: space-between; /* Distribui o tempo atual e total nas pontas */
+    font-size: 0.8em; /* Tamanho da fonte */
+    color: #ccc; /* Cor cinza clara */
+    padding: 0 15px; /* Padding horizontal */
+    box-sizing: border-box;
+}
+
+/* Estilos para a Seção do Texto Bíblico */
+.bible-text-section {
+    padding: 15px 0; /* Padding interno */
+}
+
+/* Estilos para cada Versículo */
+.verse {
+    background-color: #2c2c2c; /* Fundo cinza escuro para os versos */
+    color: #fff; /* Cor do texto do verso */
+    margin-bottom: 10px; /* Margem inferior */
+    padding: 10px 15px; /* Padding interno */
+    border-radius: 5px; /* Cantos arredondados */
+    line-height: 1.6; /* Espaçamento entre linhas */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    border: 1px solid transparent; /* Borda transparente padrão */
+    transition: background-color 0.2s ease, border-color 0.2s ease; /* Transições suaves */
+    display: flex; /* Habilita Flexbox para alinhar número e texto */
+    align-items: flex-start; /* Alinha itens ao topo */
+    position: relative; /* Para posicionar elementos internos, se houver */
+}
+/* Efeito hover para cada Versículo */
+.verse:hover {
+    background-color: #3a3a3a; /* Fundo ligeiramente mais claro no hover */
+}
+/* Estilos para o Número do Versículo */
+.verse-number {
+    font-weight: bold; /* Negrito */
+    color: #C6A66C; /* Cor dourada suave */
+    margin-right: 8px; /* Espaçamento à direita */
+    font-size: 0.9em; /* Tamanho da fonte */
+    flex-shrink: 0; /* Impede que diminua */
+}
+/* Estilos para o Texto do Versículo */
+.verse-text {
+    flex-grow: 1; /* Permite que o texto ocupe o espaço restante */
+}
+/* Estilos para o Versículo SELECIONADO/HIGHLIGHTED */
+.verse.highlighted {
+    background-color: rgba(66, 13, 4, 0.8); /* Fundo vinho mais escuro com transparência */
+    border-color: #C6A66C; /* Borda dourada suave */
+    box-shadow: 0 0 8px rgba(198, 166, 108, 0.3); /* Sombra com tom dourado */
+}
+/* Cor do número do verso quando destacado */
+.verse.highlighted .verse-number {
+     color: #C6A66C; /* Cor dourada suave */
+}
+/* Estilos para o Ícone de Marcador do Versículo */
+.verse-bookmark {
+    color: #555; /* Cor cinza padrão */
+    margin-left: 10px; /* Espaçamento à esquerda */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    font-size: 0.9em; /* Tamanho do ícone */
+    flex-shrink: 0; /* Impede que diminua */
+}
+/* Cor do ícone de marcador quando o verso está marcado */
+.verse.bookmarked .verse-bookmark {
+    color: #C6A66C; /* Cor dourada suave se o verso estiver marcado */
+}
+
+
+/* Estilos para o Botão Flutuante "Estudar Seleção" */
+.floating-study-button {
+    position: fixed; /* Fixa na viewport */
+    bottom: 90px; /* 90px acima do fundo */
+    left: 50%; /* Centraliza horizontalmente */
+    transform: translateX(-50%); /* Ajuste fino para centralização horizontal */
+    background: linear-gradient(to bottom, rgba(183, 28, 28, 0.9), rgba(127, 0, 0, 0.9)); /* Gradiente vermelho/vinho com transparência */
+    color: white; /* Cor do texto */
+    border: none; /* Sem borda */
+    border-radius: 30px; /* Cantos bem arredondados */
+    padding: 15px 25px; /* Padding interno */
+    font-size: 1em; /* Tamanho da fonte */
+    font-weight: bold; /* Negrito */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); /* Sombra */
+    display: flex; /* Habilita Flexbox */
+    align-items: center; /* Centraliza verticalmente ícone e texto */
+    z-index: 100; /* Garante que fique acima de outros elementos */
+    white-space: nowrap; /* Impede que o texto quebre linha */
+    opacity: 0; /* Começa oculto */
+    pointer-events: none; /* Não responde a eventos do mouse quando oculto */
+    transition: opacity 0.3s ease; /* Transição suave para aparecer/desaparecer */
+}
+/* Mostra o botão flutuante quando a classe 'visible' é adicionada pelo JS */
+.floating-study-button.visible {
+    opacity: 1; /* Torna-se visível */
+    pointer-events: auto; /* Volta a responder a eventos do mouse */
+}
+/* Estilos para o ícone dentro do botão flutuante */
+.floating-study-button i {
+    margin-right: 10px; /* Espaçamento à direita do ícone */
+}
+
+/* Estilos para a Barra de Navegação Inferior (Fixa) */
+.bottom-nav {
+    position: fixed; /* Fixa na parte inferior da viewport */
+    bottom: 0; /* Alinha à parte inferior */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa toda a largura */
+    /* Cor de fundo: Semelhante ao conteúdo centralizado, com 95% de opacidade */
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex; /* Habilita Flexbox */
+    justify-content: center; /* Centraliza o conteúdo interno (.footer-inner) */
+    align-items: center; /* Centraliza o conteúdo interno (.footer-inner) verticalmente */
+    padding: 0; /* Remove padding padrão do pai */
+    border-top: 1px solid rgba(66, 13, 4, 0.9); /* Borda superior sutil */
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3); /* Sombra na parte superior da barra */
+    z-index: 100; /* Garante que fique acima de outros elementos */
+    height: 80px; /* Altura fixa da barra de navegação */
+}
+
+/* Estilos para o wrapper interno do rodapé (que contém os itens de navegação) */
+.bottom-nav .footer-inner {
+    display: flex; /* Habilita Flexbox para alinhar os itens de navegação */
+    justify-content: space-around; /* Distribui o espaço igualmente entre os itens */
+    padding: 10px 15px; /* Padding interno do wrapper */
+    width: 100%; /* Ocupa toda a largura do .centered-content-wrapper */
+    max-width: 480px; /* Limita a largura do conteúdo interno do rodapé */
+    box-sizing: border-box;
+}
+
+/* Estilos para cada Item de Navegação no Rodapé */
+.nav-item {
+    display: flex; /* Habilita Flexbox */
+    flex-direction: column; /* Coloca ícone e texto um abaixo do outro */
+    align-items: center; /* Centraliza ícone e texto horizontalmente */
+    text-decoration: none; /* Remove sublinhado de link */
+    color: #d7ccc8; /* Cor clara para itens inativos */
+    font-size: 0.8em; /* Tamanho da fonte */
+    font-weight: bold; /* Negrito */
+    padding: 5px; /* Padding interno para a área de clique */
+}
+/* Estilos para o ícone dentro do item de navegação */
+.nav-item i {
+    font-size: 1.4em; /* Tamanho do ícone */
+    margin-bottom: 5px; /* Espaçamento abaixo do ícone */
+}
+/* Estilos para o Item de Navegação ATIVO no Rodapé */
+.nav-item.active {
+    color: #C6A66C; /* Cor dourada suave para o item ativo */
+}
+
+/* Media Query para Telas Menores (Dispositivos Móveis) */
+@media (max-width: 500px) { /* Aplica estes estilos quando a largura da tela for 500px ou menos */
+    /* Ajustes para o corpo da página em mobile */
+    body { 
+        /* Aumenta o padding-top para acomodar a barra superior do navegador (varia por navegador)
+           e a altura do cabeçalho, garantindo que o conteúdo não seja cortado. */
+        padding-top: 105px; /* Altura do cabeçalho (60px) + nav bar (40px) + extra de segurança (5px) */
+        padding-bottom: 70px; /* Rodapé em mobile (normalmente menor) */
+    }
+    /* Ajustes para o cabeçalho em mobile */
+    .header-chapter { 
+        height: 60px; /* Altura do cabeçalho em mobile */
+    } 
+    /* Ajustes para a barra de navegação de capítulo/livro em mobile */
+    #chapter-navigation-bar { 
+        top: 60px; /* Alinha abaixo do cabeçalho mobile */
+        height: 40px; /* Altura da barra em mobile */
+    }
+
+    /* Ajustes de padding para os wrappers internos em mobile */
+    .header-chapter .header-inner { padding: 10px 15px; }
+    #chapter-navigation-bar .nav-bar-inner { padding: 5px 15px; gap: 10px; }
+    .bottom-nav .footer-inner { padding: 8px 15px; } 
+
+    /* Tamanhos dos botões no cabeçalho em mobile */
+    .header-chapter .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    /* Ajustes de fonte para o título principal em mobile */
+    .header-chapter h1 { font-size: 1.1em; }
+    
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .content-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%; /* Ocupa a largura total disponível */
+        margin-left: 0; /* Remove margens laterais */
+        margin-right: 0;
+        padding-left: 15px; /* Mantém padding interno */
+        padding-right: 15px;
+        border-radius: 0; /* Remove bordas arredondadas nas laterais em mobile */
+        box-shadow: none; /* Remove a sombra em mobile */
+        background-color: rgba(30, 0, 0, 0.95); /* Fundo escuro para legibilidade em mobile */
+    }
+    /* Ajustes de margem para o container de conteúdo em mobile */
+    .content-container { margin-top: 15px; margin-bottom: 15px; }
+
+
+    /* Ajustes para os versículos em mobile */
+    .verse { padding: 8px 12px; }
+    /* Ajustes para o botão flutuante em mobile */
+    .floating-study-button { bottom: 75px; padding: 12px 20px; font-size: 0.9em; }
+    /* Ajustes para a barra de navegação inferior em mobile */
+    .bottom-nav { padding: 0; } 
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+
+    /* Ajustes para os dropdowns em mobile */
+    .custom-dropdown { min-width: 100px; font-size: 1em; }
+    .custom-dropdown.chapter-dropdown { min-width: 70px; }
+    .custom-dropdown .dropdown-selected { padding: 6px 10px; }
+    .custom-dropdown .dropdown-options li { padding: 8px 12px; }
+}
+/* --- END OF FILE read-chapter.css --- */```

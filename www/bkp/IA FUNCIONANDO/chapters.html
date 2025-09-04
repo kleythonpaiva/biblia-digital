@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Capítulos</title>
+    <!-- Link para o CSS desta página -->
+    <link rel="stylesheet" href="css/chapters.css"> 
+    <!-- Link para o Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior da Página -->
+    <header class="header-chapters">
+        <!-- Wrapper interno para centralizar o conteúdo do cabeçalho em telas maiores -->
+        <div class="centered-content-wrapper header-inner">
+            <!-- Seta de Voltar: Navega para a página de livros -->
+            <a href="livros.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            
+            <!-- Div para agrupar e centralizar os títulos (principal e nome do livro) -->
+            <div class="header-titles">
+                <h1>Escolha um Capítulo</h1>
+                <h2 id="book-name-display" class="book-name-header"></h2> 
+            </div>
+
+            <!-- Botão Home: Navega para a página de seleção principal -->
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal da Lista de Capítulos -->
+    <div class="chapter-list-container" id="chapter-list">
+        <!-- Placeholder: Conteúdo inicial enquanto o JavaScript carrega os capítulos -->
+        <p>Carregando lista de capítulos...</p> 
+    </div>
+
+    <!-- O RODAPÉ (FOOTER) FOI REMOVIDO DESTA PÁGINA (por sua solicitação anterior) -->
+
+    <!-- Link para o JavaScript principal que carrega os capítulos -->
+    <script src="js/script.js"></script>
+</body>
+</html>

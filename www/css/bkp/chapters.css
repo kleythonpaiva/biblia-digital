@@ -1,0 +1,233 @@
+/* --- START OF FILE chapters.css --- */
+html {
+    /* NOVO: Define um background escuro para o elemento HTML em si.
+             Isso cobre o "vazio" que aparece em overscroll no mobile. */
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent; /* Permite a visibilidade do body::before */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO (altura do header 90px) */
+    padding-top: 90px;
+    /* ESPAÇAMENTO INFERIOR (já que não há rodapé nesta página) */
+    padding-bottom: 20px; 
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ALTERADO: Caminho absoluto para a imagem de fundo */
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; /* Seu tamanho preferido */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-chapters { 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); /* Mesma cor do .chapter-list-container */
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 90px; /* Altura para acomodar h1 e h2 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-chapters .header-inner {
+    display: flex;
+    flex-direction: column; /* Coloca h1 e h2 um abaixo do outro */
+    align-items: center;
+    justify-content: space-between; /* Distribui espaço entre itens */
+    padding: 10px 15px; /* Padding interno do header */
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.header-chapters .back-arrow {
+    color: #fff;
+    font-size: 1.5em; /* Tamanho maior para a seta */
+    text-decoration: none;
+    flex-shrink: 0;
+    position: absolute; /* Posição absoluta para ficar à esquerda */
+    left: 15px; /* Alinhado à esquerda dentro do wrapper */
+    top: 50%; /* Centralizado verticalmente */
+    transform: translateY(-50%);
+    transition: color 0.2s ease; /* Efeito hover */
+}
+
+.header-chapters .back-arrow:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+/* Estilo do Botão Home (ícone de casinha) */
+.home-button {
+    color: #fff;
+    font-size: 1.2em; /* Tamanho menor para a casinha */
+    text-decoration: none;
+    flex-shrink: 0;
+    position: absolute; /* Posição absoluta para ficar à direita */
+    right: 15px; /* Alinhado à direita dentro do wrapper */
+    top: 50%; /* Centralizado verticalmente */
+    transform: translateY(-50%);
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C;
+}
+
+/* NOVO ESTILO: Container dos títulos no cabeçalho */
+.header-chapters .header-titles {
+    display: flex;
+    flex-direction: column; /* Coloca h1 e h2 um abaixo do outro */
+    align-items: center; /* Centraliza o texto horizontalmente */
+    flex-grow: 1; /* Ocupa o espaço restante */
+    text-align: center; /* Garante que o texto fique centralizado dentro do seu espaço */
+    margin: 0 10px; /* Margem para separar dos botões laterais */
+}
+
+.header-chapters h1 {
+    font-size: 1.2em;
+    margin: 0 0 5px 0; /* Margem inferior para separar do nome do livro */
+    width: 100%; /* Ocupa a largura do div pai para centralizar o texto */
+}
+
+.header-chapters .book-name-header { /* Estilo para o nome do livro no cabeçalho */
+    font-size: 0.9em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+    margin: 0;
+    width: 100%;
+}
+
+
+/* Container da lista de capítulos - Centralizado e Flutuante */
+.chapter-list-container {
+    max-width: 480px; /* Seu tamanho preferido */
+    margin: 10px auto; /* Espaçamento reduzido do cabeçalho */
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+
+    display: flex; 
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo para cada item da lista de capítulos */
+.chapter-item {
+    background-color: #420d04;
+    /* ALTERADO: Borda dourada */
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #fff;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.chapter-item:hover {
+    background-color: #550000;
+    transform: translateX(5px);
+}
+
+.chapter-item .chapter-info { 
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.chapter-item .chapter-icon {
+    font-size: 1.2em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+    margin-right: 10px;
+}
+
+.chapter-item .chapter-name {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.chapter-item .arrow-icon {
+    font-size: 1.1em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+
+/* Media Query para telas menores */
+@media (max-width: 500px) { /* Ajustei para 500px para pegar mais dispositivos */
+    body { 
+        /* ALTERADO: Aumenta o padding-top para acomodar a barra superior do navegador + cabeçalho */
+        padding-top: 95px; /* Altura do cabeçalho (80px) + extra de segurança (15px) */
+        padding-bottom: 15px; 
+    }
+    .header-chapters { height: 80px; } 
+    .header-chapters .header-inner { padding: 5px 10px; }
+    
+    /* Posições e tamanhos dos botões em mobile */
+    .header-chapters .back-arrow { font-size: 1.3em; left: 10px; }
+    .home-button { font-size: 1.1em; right: 10px; }
+
+    .header-chapters h1 { font-size: 1.1em; }
+    .header-chapters .book-name-header { font-size: 0.8em; }
+
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .chapter-list-container,
+    .centered-content-wrapper { 
+        max-width: 100%;
+        margin: 15px 0;
+        padding: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+
+    .chapter-item {
+        padding: 8px 12px;
+    }
+}
+/* --- END OF FILE chapters.css --- */

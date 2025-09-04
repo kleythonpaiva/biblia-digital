@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Plano Anual</title>
+    <!-- Link para o CSS desta página -->
+    <link rel="stylesheet" href="css/anual.css"> 
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-anual">
+        <!-- Wrapper interno para centralizar o conteúdo do cabeçalho -->
+        <div class="centered-content-wrapper header-inner">
+            <!-- Seta de Voltar -->
+            <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <!-- Título da Página -->
+            <h1>Leitura do Dia</h1>
+            <!-- NOVO BOTÃO HOME -->
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal da Grade de Dias Anuais -->
+    <div class="anual-grid-container" id="anual-days-grid">
+        <!-- Os botões de dias serão adicionados aqui dinamicamente pelo JavaScript -->
+        <p>Carregando plano anual...</p> <!-- Placeholder inicial -->
+    </div>
+
+    <!-- Barra de Navegação Inferior (Fixa) -->
+    <footer class="bottom-nav">
+        <!-- Wrapper interno para centralizar o conteúdo do rodapé -->
+        <div class="centered-content-wrapper footer-inner">
+            <a href="#" class="nav-item"> 
+                <i class="fas fa-book"></i>
+                <span>Leitura</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-microphone-alt"></i>
+                <span>Áudio</span>
+            </a>
+            <a href="#" class="nav-item active"> <!-- 'Plano' ou 'Estudo' ativo nesta página -->
+                <i class="fas fa-cube"></i>
+                <span>Plano</span> <!-- Ou "Estudo" se preferir manter o texto atual -->
+            </a>
+        </div>
+    </footer>
+
+    <!-- Link para o JavaScript principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>

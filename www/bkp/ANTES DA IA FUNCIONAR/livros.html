@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Livros</title>
+    <link rel="stylesheet" href="css/books.css"> <!-- Link para o CSS desta página -->
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo -->
+    <header class="header-books">
+        <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a> <!-- Link para voltar para a página de seleção -->
+        <h1>Escolha um Livro</h1>
+        <!-- O espaço restante do flexbox fica vazio ou pode adicionar ícones aqui se quiser -->
+    </header>
+
+    <!-- Container para a Lista de Livros -->
+    <div class="book-list-container">
+        <!-- Os links dos livros serão gerados aqui pelo JS -->
+        <p style='color:white; text-align:center;'>Carregando livros...</p> <!-- Placeholder -->
+    </div>
+    <!-- Fim do book-list-container -->
+
+    <!-- Link para o JavaScript que carrega o JSON e popula esta página -->
+    <script src="js/script.js"></script> <!-- CORRIGIDO: Removido o comentário e alterado para script.js -->
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* --- START OF FILE study.css --- */
+html, body {
+    height: 100%; /* Garante que a altura base � 100% da viewport */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #420d04; /* Fundo padr�o */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto; /* Permite rolagem vertical */
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO */
+    padding-top: 60px; /* Ajuste conforme a altura do cabe�alho */
+    /* ESPAÇAMENTO PARA A BARRA INFERIOR FIXA */
+    padding-bottom: 80px; /* Ajuste conforme a altura da barra inferior */
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+ body::before {
+     content: '';
+     position: fixed; /* Fixa na viewport */
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%; /* <-- Deve ser 100% da VIEWPORT */
+     background-image: url('../images/background.jpg'); /* Caminho da imagem de fundo (ajuste) */
+     background-size: cover;
+     background-position: center;
+     background-blend-mode: multiply;
+     background-color: rgba(0, 0, 0, 0.7);
+     filter: blur(5px);
+     z-index: -1;
+ }
+
+/* Cabeçalho Fixo Superior */
+.header-study {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #6a1b0a; /* Fundo vinho */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.header-study .back-arrow {
+    color: #fff; /* Cor da seta - pode ser #ffc107 */
+    font-size: 1.5em;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+.header-study h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Container Principal para o Conteúdo de Estudo */
+.study-content-container {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 0 15px;
+    /* Fundo pode ser transparente ou cor escura */
+}
+
+/* Título da Seção de Estudo */
+.study-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ffc107; /* Cor dourada */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Seção de Versículos Selecionados (Card) */
+.selected-verses-section {
+    background-color: #6a1b0a; /* Fundo vinho */
+    border: 2px solid #ffc107; /* Borda dourada */
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.selected-verses-section h2 {
+    font-size: 1.1em;
+    color: #ffecb3; /* Cor levemente amarelada */
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.selected-verses-section .verse-display {
+     font-size: 1em;
+     color: #d7ccc8; /* Cor clara */
+     line-height: 1.6;
+     /* font-style: italic; // Se o texto n�o carregar, o placeholder fica em it�lico */
+}
+ /* Estilo para o texto real dentro do verse-display */
+ .selected-verses-section .verse-display p {
+     margin: 0 0 10px 0; /* Espa�o entre par�grafos (vers�culos) */
+ }
+  .selected-verses-section .verse-display p:last-child {
+     margin-bottom: 0;
+  }
+ .selected-verses-section .verse-display strong {
+      color: #ffc107; /* Cor dourada para as refer�ncias dentro do texto */
+ }
+
+
+/* Cards/Seções de Estudo (Análise, Contexto, etc.) */
+.study-card {
+    background-color: #6a1b0a; /* Fundo vinho */
+    border: 2px solid #ffc107; /* Borda dourada */
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.study-card:hover {
+     background-color: #8d2714; /* Vinho um pouco mais escuro no hover */
+}
+
+.study-card .card-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.study-card .card-icon {
+    color: #ffc107; /* Cor dourada */
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.study-card .card-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.study-card .arrow-icon {
+    color: #ffc107; /* Cor dourada */
+    font-size: 1.2em;
+}
+
+/* Seção de Perguntar à IA (Card) */
+.ask-ai-section {
+     background-color: #6a1b0a; /* Fundo vinho */
+     border: 2px solid #ffc107; /* Borda dourada */
+     border-radius: 8px;
+     padding: 15px;
+     margin-bottom: 20px;
+     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.ask-ai-section h2 {
+    font-size: 1.1em;
+    color: #ffecb3; /* Cor levemente amarelada */
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.ask-ai-section textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ffc107; /* Borda dourada */
+    border-radius: 5px;
+    background-color: #420d04; /* Fundo vinho mais escuro */
+    color: #fff;
+    font-size: 1em;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.ask-ai-section textarea::placeholder {
+    color: #ccc;
+}
+
+.ask-ai-section button {
+    display: block;
+    width: 100%;
+    background: linear-gradient(to bottom, #b71c1c, #7f0000); /* Gradiente vermelho/vinho */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease;
+}
+
+.ask-ai-section button:hover {
+     background: linear-gradient(to bottom, #d32f2f, #c62828); /* Gradiente hover */
+}
+ /* Estilo para a div onde a resposta da IA aparecer� */
+ #ai-response {
+     margin-top: 15px;
+     padding-top: 15px;
+     border-top: 1px solid #555; /* Borda separadora */
+     color: #fff; /* Cor do texto da resposta */
+     font-size: 0.95em;
+     line-height: 1.6;
+     word-wrap: break-word; /* Quebra palavras longas */
+ }
+  #ai-response em {
+       color: #ccc; /* Cor para mensagens de placeholder/simula��o */
+       font-style: italic;
+  }
+
+
+/* Barra de Navegação Inferior (Copia da página de capítulo) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #6a1b0a; /* Fundo vinho */
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #420d04; /* Borda vinho mais escura */
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #d7ccc8; /* Cor clara para itens inativos */
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.nav-item i {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #ffc107; /* Cor dourada para o item ativo */
+}
+
+/* Media Query */
+ @media (max-width: 400px) {
+     body { padding-top: 55px; padding-bottom: 70px; }
+     .header-study { padding-left: 15px; padding-right: 15px; }
+      .header-study .back-arrow { margin-right: 15px; }
+     .study-title { font-size: 1.2em; }
+     .study-content-container { padding: 0 10px; margin-top: 15px; }
+     .selected-verses-section, .study-card, .ask-ai-section { padding: 12px; }
+     .study-card .card-icon { font-size: 1.3em; margin-right: 10px; }
+     .study-card .card-title { font-size: 1em; }
+     .ask-ai-section textarea { height: 80px; }
+     .ask-ai-section button { font-size: 1em; }
+     .bottom-nav { padding: 8px 0; }
+      .nav-item { font-size: 0.7em; padding: 3px; }
+      .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+ }
+
+/* --- END OF FILE study.css --- */

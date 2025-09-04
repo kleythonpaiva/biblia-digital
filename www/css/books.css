@@ -1,0 +1,203 @@
+/* --- START OF FILE books.css --- */
+html {
+    /* NOVO: Define um background escuro para o elemento HTML em si.
+             Isso cobre o "vazio" que aparece em overscroll no mobile. */
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent; /* Permite a visibilidade do body::before */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: 100px;
+    padding-bottom: 100px; /* Altura do footer */
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ALTERADO: Caminho absoluto para a imagem de fundo */
+    background-image: url('/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; /* Seu tamanho preferido */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-books {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95);
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-books .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+.header-books .back-arrow {
+    color: #fff;
+    font-size: 1.5em;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.header-books .back-arrow:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+.header-books h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Estilo do Botão Home */
+.home-button {
+    color: #fff;
+    font-size: 1.2em;
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C;
+}
+
+
+/* Container da lista de livros - Centralizado e Flutuante */
+.book-list-container {
+    max-width: 480px;
+    margin: 10px auto;
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo para cada item da lista de livros */
+.book-item {
+    background-color: #420d04;
+    /* ALTERADO: Borda dourada */
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #fff;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.book-item:hover {
+    background-color: #550000;
+    transform: translateX(5px);
+}
+
+.book-item .book-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.book-item .book-icon {
+    font-size: 1.2em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+    margin-right: 10px;
+}
+
+.book-item .book-name {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.book-item .arrow-icon {
+    font-size: 1.1em;
+    /* ALTERADO: Cor dourada */
+    color: #C6A66C; 
+}
+
+/* Media Query para telas menores */
+@media (max-width: 400px) {
+    body { 
+        /* ALTERADO: padding-top para mobile */
+        padding-top: 55px; /* Ajusta o padding-top para a altura do header mobile (55px) */
+        padding-bottom: 15px;
+    }
+    .header-books { height: 55px; } /* Altura do cabeçalho em mobile */
+    .header-books .header-inner { padding: 10px 15px; }
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .book-list-container,
+    .centered-content-wrapper { 
+        max-width: 100%;
+        margin: 15px 0;
+        padding: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+
+    .book-item {
+        padding: 8px 12px;
+    }
+    .home-button {
+        font-size: 1.1em;
+    }
+    .header-books .back-arrow {
+        font-size: 1.3em;
+    }
+    .header-books h1 { font-size: 1.1em; }
+}
+/* --- END OF FILE books.css --- */

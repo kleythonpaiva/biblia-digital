@@ -1,0 +1,172 @@
+/* --- START OF FILE books.css --- */
+html, body {
+    height: 100%; /* Garante que a altura base � 100% da viewport */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a; /* Fundo padr�o caso a imagem falhe */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto; /* Permite rolagem vertical */
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO */
+    padding-top: 70px; /* Ajuste conforme a altura do cabe�alho */
+     /* padding-bottom: ... ; // Se tiver barra inferior */
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+ body::before {
+     content: '';
+     position: fixed; /* Fixa na viewport */
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%; /* <-- Deve ser 100% da VIEWPORT (tela vis�vel) */
+     background-image: url('../images/background.jpg'); /* Caminho da imagem de fundo (ajuste) */
+     background-size: cover;
+     background-position: center;
+     background-blend-mode: multiply;
+     background-color: rgba(0, 0, 0, 0.7); /* Overlay escuro */
+     filter: blur(5px);
+     z-index: -1; /* Fica atr�s do conte�do */
+ }
+
+/* ... (restante do CSS para .header-books, .book-list-container, etc.) ... */
+/* --- END OF FILE books.css --- */
+
+/* Cabeçalho Fixo */
+.header-books {
+    position: fixed; /* Fica fixo no topo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #6a1b0a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.header-books .back-arrow {
+    color: #fff;
+    font-size: 1.5em;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+ .header-books .back-arrow:hover {
+     color: #ddd;
+ }
+
+.header-books h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Container para a Lista de Livros */
+.book-list-container {
+    max-width: 500px;
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 0 15px; /* Padding lateral */
+    /* Fundo pode ser transparente */
+    /* background-color: #1a1a1a; */
+
+    /* REMOVIDO: padding-top e padding-bottom que estavam aqui */
+    /* padding-top: 20px; */
+    /* padding-bottom: 20px; */
+
+    /* Se remover o padding-top do body, adicionaria aqui */
+    /* padding-top: 70px; */ /* Exemplo */
+
+    /* Remova qualquer regra de altura fixa ou min-height r�gida aqui */
+}
+
+/* Estilo para cada item (card) de Livro (manter) */
+.book-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #6a1b0a;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 20px;
+    margin-bottom: 15px; /* Espa�o entre os cards */
+    border-radius: 8px;
+    border: 2px solid #ffc107;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.book-item:hover {
+    background-color: #8d2714;
+    border-color: #ffe082;
+}
+
+.book-item .book-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.book-item .book-icon {
+    color: #ffc107;
+    font-size: 1.3em;
+    margin-right: 10px;
+}
+
+.book-item .book-name {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.book-item .arrow-icon {
+    color: #ffc107;
+    font-size: 1.2em;
+}
+
+/* Media Query */
+@media (max-width: 400px) {
+    body {
+        /* AUMENTAR O ESPAÇAMENTO NO TOPO DO BODY PARA O CABEÇALHO FIXO em telas menores */
+        padding-top: 65px; /* <-- Aumentado o valor. Ajuste se o cabe�alho for mais alto */
+         /* padding-bottom: ... ; // Ajuste se tiver barra inferior */
+    }
+    .header-books {
+        padding: 10px 15px; /* Possivelmente reduzido em telas menores */
+    }
+    .header-books .back-arrow {
+         font-size: 1.3em;
+         margin-right: 10px;
+    }
+    .header-books h1 {
+        font-size: 1em;
+    }
+    .book-list-container {
+         /* Manter padding lateral, remover padding-top/bottom se j� est� no body */
+         padding: 0 10px; /* Ajusta padding lateral */
+         /* padding-top: 15px; */ /* REMOVER se est� no body */
+         /* padding-bottom: 15px; */ /* REMOVER se est� no body */
+    }
+    .book-item {
+        padding: 12px 15px;
+        margin-bottom: 10px;
+    }
+    .book-item .book-icon {
+        font-size: 1.1em;
+        margin-right: 8px;
+    }
+    .book-item .book-name {
+        font-size: 1em;
+    }
+     .book-item .arrow-icon {
+         font-size: 1em;
+     }
+}
+/* --- END OF FILE books.css --- */

@@ -1,0 +1,364 @@
+/* --- START OF FILE study.css --- */
+html {
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: 60px;
+    padding-bottom: 80px;
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-study {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95);
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-study .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.header-study .back-arrow {
+    color: #fff;
+    font-size: 1.5em;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.header-study .back-arrow:hover {
+    color: #C6A66C; 
+}
+
+.header-study h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Estilo do Botão Home */
+.home-button {
+    color: #fff;
+    font-size: 1.2em;
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C;
+}
+
+
+/* Container Principal para o Conteúdo de Estudo */
+.study-content-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.study-title {
+    font-size: 1.5em;
+    color: #C6A66C; 
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Seção de Versículos Selecionados */
+.selected-verses-section {
+    background-color: #420d04;
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.selected-verses-section h2 {
+    font-size: 1.1em;
+    color: #C6A66C; 
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.selected-verses-section .verse-display {
+    font-size: 0.9em;
+    color: #fff;
+}
+
+
+/* Cards de Opções de Estudo (Análise por IA, Contexto Histórico, Análise Detalhada) */
+.study-card {
+    background-color: #420d04;
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.study-card:hover {
+    background-color: #550000;
+    transform: translateX(5px);
+}
+
+.study-card .card-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.study-card .card-icon {
+    font-size: 1.5em;
+    color: #C6A66C; 
+    margin-right: 15px;
+}
+
+.study-card .card-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.study-card .arrow-icon {
+    font-size: 1.1em;
+    color: #C6A66C; 
+}
+
+/* Divs de Resposta da IA - Ocultas por padrão com transição */
+.ai-response-area {
+    /* PROPRIEDADES CHAVE PARA OCULTAR COM TRANSIÇÃO */
+    max-height: 0; /* Começa com altura zero */
+    opacity: 0; /* Começa transparente */
+    overflow: hidden; /* Esconde o conteúdo que transborda */
+    transition: max-height 0.5s ease-out, opacity 0.5s ease-out, margin-top 0.5s ease-out, margin-bottom 0.5s ease-out; /* Transição suave */
+    
+    background-color: #2b0000;
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    padding: 0px 15px; /* Padding vertical inicial zero para transição */
+    margin-top: 0px; /* Margem inicial zero */
+    margin-bottom: 0px; /* Margem inicial zero */
+    color: #FFFFFF;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* Classe para REVELAR a área de resposta */
+.ai-response-area.visible {
+    max-height: 500px; /* Altura máxima suficiente para a maioria das respostas (ajuste se necessário) */
+    opacity: 1; /* Torna-se visível */
+    padding: 15px; /* Padding normal quando visível */
+    margin-top: 5px; /* Margem normal quando visível */
+    margin-bottom: 10px; /* Margem normal quando visível */
+}
+
+
+.ai-response-area p { margin: 0; }
+.ai-response-area pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+.loading-gif { width: 20px; height: 20px; vertical-align: middle; margin-left: 5px; }
+.error-message { color: red; }
+.warning-message { color: yellow; }
+
+
+/* Seção de Perguntar à IA */
+.ask-ai-section {
+    padding: 15px;
+    background-color: #420d04;
+    border: 1px solid #C6A66C; 
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 15px;
+}
+.ask-ai-section h2 {
+    font-size: 1.3em;
+    color: #C6A66C; 
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.ask-ai-section textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #C6A66C; 
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-size: 1em;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+.ask-ai-section button {
+    width: 100%;
+    padding: 12px;
+    background-color: #b71c1c;
+    color: #fff;
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ask-ai-section button:hover {
+    background-color: #7f0000;
+    box-shadow: 0 0 10px rgba(198, 166, 108, 0.5); 
+}
+
+
+/* Barra de Navegação Inferior */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-top: 1px solid rgba(66, 13, 4, 0.9);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    height: 80px;
+}
+
+.bottom-nav .footer-inner {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 15px;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #d7ccc8;
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.nav-item i {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #C6A66C; 
+}
+
+/* Media Query */
+@media (max-width: 500px) {
+    html, body {
+        /* NOVO: Garante que o html tenha altura total para overscroll */
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        padding-bottom: 70px; 
+    }
+    .header-study { height: 60px; }
+    .header-study .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .header-study .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-study h1 { font-size: 1.1em; }
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .study-content-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .study-content-container { margin-top: 15px; margin-bottom: 15px; }
+
+    .ask-ai-section textarea { width: 100%; }
+
+    .bottom-nav { padding: 0; } 
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+}
+/* --- END OF FILE study.css --- */

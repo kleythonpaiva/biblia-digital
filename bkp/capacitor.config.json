@@ -1,0 +1,16 @@
+{
+  "appId": "br.kleyton.bibliadigital",
+  "appName": "Bíblia Digital",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "bibliadigital.kleyton.app.br",
+      "https://bibliadigital.kleyton.app.br",
+      "localhost"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Leitura do Dia Anual</title> <!-- Título será atualizado pelo JS -->
+    <!-- Link para o CSS desta página -->
+    <link rel="stylesheet" href="css/annual-day-reading.css"> 
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-annual-day">
+        <!-- Wrapper interno para centralizar o conteúdo do cabeçalho -->
+        <div class="centered-content-wrapper header-inner">
+            <!-- Seta de Voltar -->
+            <a href="anual.html" id="back-to-annual-plan" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <!-- Título da Página (será "DIA X: Livro CapX") -->
+            <h1 id="annual-day-header-title">Carregando Dia...</h1> 
+            <!-- Botão Home -->
+            <a href="index.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal para o Conteúdo do Dia Anual -->
+    <div class="annual-day-content-container" id="annual-day-content">
+        <!-- O conteúdo da leitura do dia será adicionado aqui pelo JavaScript -->
+        <p>Carregando leitura do dia...</p> <!-- Placeholder inicial -->
+
+        <!-- Seção do Player de Áudio (Customizado) -->
+        <div class="audio-player-section">
+            <div class="audio-player-card">
+                <div class="play-button-container">
+                    <i class="fas fa-play-circle play-pause-icon-annual-day"></i> <!-- ID/classe diferente para evitar conflito com read-chapter -->
+                </div>
+                <div class="track-info">
+                    <div class="track-title" id="audio-track-title-annual-day">Narração Completa</div>
+                    <div class="track-subtitle">Narração em Português</div>
+                </div>
+                <div class="player-controls">
+                     <i class="fas fa-volume-up volume-icon-annual-day"></i>
+                     <i class="fas fa-redo-alt loop-icon-annual-day"></i>
+                     <i class="fas fa-cog settings-icon-annual-day"></i>
+                </div>
+                 <audio id="bible-audio-annual-day" type="audio/mpeg"></audio>
+                 <div class="progress-bar-area-annual-day">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-annual-day"></div>
+                    </div>
+                 </div>
+                 <div class="time-display">
+                     <span class="current-time-annual-day">0:00</span>
+                     <span class="total-time-annual-day">0:00</span>
+                 </div>
+            </div>
+        </div>
+        <!-- FIM Seção do Player de Áudio -->
+
+        <!-- Seção do Botão Marcar como Lido -->
+        <div class="mark-as-read-section">
+            <button id="markAsReadButton" class="mark-button">
+                <i class="fas fa-check-circle"></i> Marcar como Lido
+            </button>
+            <span id="readStatusMessage" class="status-message"></span>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante (será mostrado/oculto pelo JS) -->
+    <button class="floating-study-button">
+         <i class="fas fa-book-open"></i> <span class="button-text">Estudar Seleção</span>
+    </button>
+
+    <!-- O RODAPÉ (FOOTER) FOI REMOVIDO DESTE ARQUIVO -->
+
+    <!-- Link para o JavaScript principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>

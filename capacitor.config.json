@@ -1,0 +1,32 @@
+{
+  "appId": "br.kleyton.bibliadigital",
+  "appName": "Bíblia Digital",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "bibliadigital.kleyton.app.br",
+      "https://bibliadigital.kleyton.app.br",
+      "localhost"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true,
+    "fullscreen": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#1a1a1a",
+      "androidStatusBarColor": "#1a1a1a"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "launchAutoHide": true,
+      "backgroundColor": "#1a1a1a",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Estudo</title>
+    <link rel="stylesheet" href="css/study.css"> <!-- Link para o CSS desta página -->
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-study">
+        <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a> <!-- Link para voltar (pode ser ajustado) -->
+        <h1>Estudo Bíblico</h1>
+    </header>
+
+    <!-- Container Principal para o Conteúdo de Estudo -->
+    <div class="study-content-container">
+
+        <h2 class="study-title">Estudo Bíblico Aprofundado</h2>
+
+        <!-- Seção de Versículos Selecionados -->
+        <div class="selected-verses-section">
+            <h2>Versículo(s) em Estudo: <span id="selected-verses-ref"></span></h2> <!-- Onde as referências aparecerão -->
+            <div id="selected-verses-text" class="verse-display">
+                <!-- O texto dos versículos selecionados será populado aqui pelo JS -->
+                Carregando versículos...
+            </div>
+        </div>
+
+        <!-- Cards/Seções de Estudo -->
+        <div class="study-card">
+            <div class="card-info">
+                <i class="fas fa-lightbulb card-icon"></i> <!-- Ícone de lâmpada/ideia -->
+                <span class="card-title">Análise por IA</span>
+            </div>
+            <i class="fas fa-chevron-right arrow-icon"></i>
+        </div>
+
+         <div class="study-card">
+             <div class="card-info">
+                 <i class="fas fa-book-reader card-icon"></i> <!-- Ícone de leitura/estudo -->
+                 <span class="card-title">Contexto Histórico</span>
+             </div>
+             <i class="fas fa-chevron-right arrow-icon"></i>
+         </div>
+
+         <div class="study-card">
+              <div class="card-info">
+                  <i class="fas fa-search card-icon"></i> <!-- Ícone de busca/análise -->
+                  <span class="card-title">Análise Detalhada</span>
+              </div>
+              <i class="fas fa-chevron-right arrow-icon"></i>
+         </div>
+
+
+        <!-- Seção de Perguntar à IA -->
+        <div class="ask-ai-section">
+            <h2>Perguntar à IA</h2>
+            <textarea placeholder="Digite sua pergunta sobre os versículos selecionados..."></textarea>
+            <button>Enviar Pergunta</button>
+            <!-- Opcional: Div para mostrar a resposta da IA -->
+            <!-- <div id="ai-response"></div> -->
+        </div>
+
+    </div> <!-- Fim do study-content-container -->
+
+    <!-- Barra de Navegação Inferior (Copia da página de capítulo) -->
+    <footer class="bottom-nav">
+        <a href="#" class="nav-item">
+            <i class="fas fa-book"></i>
+            <span>Leitura</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-microphone-alt"></i>
+            <span>Áudio</span>
+        </a>
+        <a href="#" class="nav-item active"> <!-- Item 'Estudo' ativo -->
+            <i class="fas fa-cube"></i> <!-- Ícone para Estudo -->
+            <span>Estudo</span>
+        </a>
+    </footer>
+
+    <!-- Link para o JavaScript específico desta página -->
+    <script src="js/study.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* --- START OF FILE selection.css --- */
+html {
+    /* NOVO: Define um background escuro para o elemento HTML em si.
+             Isso cobre o "vazio" que aparece em overscroll no mobile. */
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent; /* Permite a visibilidade do body::before */
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ALTERADO: Caminho absoluto para a imagem de fundo */
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* Container principal para os cards - AGORA TRANSPARENTE SEM O "FRAME" */
+.selection-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+
+    /* PROPRIEDADES CHAVE PARA TORNAR O CONTAINER INVISÍVEL */
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    /* Mantém as dimensões e espaçamento para posicionar o GRID */
+    max-width: 420px;
+    min-height: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    box-sizing: border-box;
+
+    /* Propriedades para o GRID interno dos cards */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-content: center;
+    justify-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para os links que envolvem as imagens dos cards */
+.selection-card-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Efeito opcional ao passar o mouse sobre o card */
+.selection-card-link:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+/* Estilo para as imagens dentro dos links (os cards) - MANTIDAS COM ESTILOS INDIVIDUAIS */
+.selection-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* ALTERADO: Borda dourada */
+    border: 1px solid #C6A66C; 
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    background-color: #420d04;
+}
+
+
+/* Media Query para telas menores (ajustes para mobile) */
+@media (max-width: 370px) {
+     body {
+         /* NOVO: Ajusta o padding-top para mobile, já que não há header fixo aqui.
+                  Um pequeno padding pode ser útil para evitar que o conteúdo toque o topo. */
+         padding-top: 10px; /* Adiciona um pequeno espaçamento no topo em mobile */
+         padding-bottom: 10px; /* Adiciona um pequeno espaçamento na base em mobile */
+     }
+
+     .selection-container {
+          max-width: 100%;
+          min-height: 100vh; /* Faz o container preencher a altura da tela */
+          margin: 0;
+          padding: 15px; /* Mantém o padding interno */
+          border-radius: 0;
+          box-shadow: none;
+          /* MANTIDO: Fundo escuro para garantir legibilidade em mobile, mas transparente para ver o body::before */
+          background-color: transparent; 
+
+          grid-template-columns: 1fr; /* Uma coluna para mobile */
+          gap: 15px; /* Espaçamento entre os cards (vertical) */
+          
+          display: grid;
+          align-content: center; 
+          justify-items: center;
+          width: 100%;
+          height: 100%; 
+     }
+     .selection-card-link {
+         margin-bottom: 0;
+         width: 85%;
+         max-width: 280px;
+     }
+     .selection-card-image {
+         border-radius: 5px;
+         /* ALTERADO: Borda dourada em mobile para consistência */
+         border: 1px solid #C6A66C; 
+         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+     }
+}
+/* --- END OF FILE selection.css --- */

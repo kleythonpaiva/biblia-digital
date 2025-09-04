@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Devocional Diário</title>
+    <!-- Link para o CSS desta página -->
+    <link rel="stylesheet" href="css/devocional.css"> 
+    <!-- Link para o Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior da Página -->
+    <header class="header-devocional">
+        <!-- Wrapper interno para centralizar o conteúdo do cabeçalho em telas maiores -->
+        <div class="centered-content-wrapper header-inner">
+            <!-- Seta de Voltar: Navega para a página de seleção -->
+            <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <!-- Título Principal do Cabeçalho -->
+            <h1>Devocional Diário</h1>
+            <!-- Botão Home: Navega para a página de seleção principal -->
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal do Conteúdo do Devocional -->
+    <div class="devocional-content-container">
+        <!-- REMOVIDO: <h2 class="devocional-title">Devocional do Dia</h2> para evitar redundância -->
+        <!-- A data será o primeiro elemento visível do conteúdo principal -->
+        <p class="devocional-date" id="devocionalDate"></p>
+
+        <!-- Seção do Versículo Chave -->
+        <div class="verse-section">
+            <h3 class="verse-ref" id="devocionalVerseRef">Carregando Versículo...</h3>
+            <p class="verse-text" id="devocionalVerseText"></p>
+        </div>
+
+        <!-- Seção da Reflexão da IA -->
+        <div class="reflection-section">
+            <h3>Reflexão</h3>
+            <div id="devocionalReflection">
+                <p><img src="/biblia/images/loading.gif" alt="Carregando..." class="loading-gif"> Gerando reflexão...</p>
+            </div>
+        </div>
+
+        <!-- Seção da Oração da IA -->
+        <div class="prayer-section">
+            <h3>Oração</h3>
+            <div id="devocionalPrayer">
+                 <p><img src="/biblia/images/loading.gif" alt="Carregando..." class="loading-gif"> Gerando oração...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Navegação Inferior (Fixa) -->
+    <footer class="bottom-nav">
+        <!-- Wrapper interno para centralizar o conteúdo do rodapé -->
+        <div class="centered-content-wrapper footer-inner">
+            <a href="#" class="nav-item"> 
+                <i class="fas fa-book"></i>
+                <span>Leitura</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-microphone-alt"></i>
+                <span>Áudio</span>
+            </a>
+            <a href="#" class="nav-item"> 
+                <i class="fas fa-cube"></i>
+                <span>Estudo</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Links para JavaScript: script.js (lógica geral) e devocional.js (lógica específica do devocional) -->
+    <script src="js/script.js"></script>
+    <script src="js/devocional.js"></script>
+</body>
+</html>

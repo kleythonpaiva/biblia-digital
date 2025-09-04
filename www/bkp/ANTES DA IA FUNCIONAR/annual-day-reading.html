@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Dia Anual</title> <!-- Título será atualizado pelo JS -->
+    <link rel="stylesheet" href="css/annual-day-reading.css"> <!-- Link para o NOVO CSS desta página -->
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- O fundo com a imagem e overlay será aplicado via CSS no body -->
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-annual-day"> <!-- NOVA CLASSE para este cabe�alho -->
+        <!-- O link de voltar será definido dinamicamente pelo JS -->
+        <a href="#" id="back-to-annual-plan" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+        <h1 id="annual-day-header-title">Carregando Dia...</h1> <!-- Placeholder para o t�tulo (ex: DIA 01: G�nesis 1 ao 3) -->
+        <!-- Outros ícones se necessário -->
+    </header>
+
+    <!-- Removida a Segunda Barra de Info -->
+    <!-- Removida a Seção da Imagem/Banner -->
+    <!-- Removida a Seção do Player de Áudio -->
+
+    <!-- Container Principal onde o conteúdo de leitura do dia será inserido pelo JavaScript -->
+    <div class="annual-day-content-container" id="annual-day-content"> <!-- NOVA CLASSE e ID -->
+        <!-- O t�tulo de cada cap�tulo e os vers�culos ser�o adicionados aqui pelo JS -->
+        <p>Carregando leitura do dia...</p> <!-- Placeholder inicial -->
+    </div>
+
+    <!-- Botão Flutuante (copiado de read-chapter.html, será mostrado/oculto pelo JS) -->
+    <button class="floating-study-button">
+         <i class="fas fa-book-open"></i> <span class="button-text">Estudar Seleção</span>
+    </button>
+
+    <!-- Barra de Navegação Inferior (copiado de read-chapter.html) -->
+    <footer class="bottom-nav">
+         <a href="#" class="nav-item"> <!-- 'Leitura' na barra inferior - linkar para onde? -->
+             <i class="fas fa-book"></i>
+             <span>Leitura</span>
+         </a>
+         <a href="#" class="nav-item"> <!-- 'Áudio' na barra inferior - sem player aqui por enquanto -->
+             <i class="fas fa-microphone-alt"></i>
+             <span>Áudio</span>
+         </a>
+         <a href="study.html" class="nav-item active"> <!-- 'Estudo' ativo nesta p�gina, linkar para study.html -->
+             <i class="fas fa-cube"></i>
+             <span>Estudo</span>
+         </a>
+     </footer>
+
+
+    <!-- Link para o JavaScript - O script.js será atualizado -->
+    <script src="js/script.js"></script>
+</body>
+</html>

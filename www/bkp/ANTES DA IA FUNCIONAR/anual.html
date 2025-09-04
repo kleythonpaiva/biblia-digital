@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Plano Anual</title>
+    <link rel="stylesheet" href="css/anual.css"> <!-- Link para o CSS específico desta página -->
+     <!-- Link para o Font Awesome -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- O fundo com a imagem e overlay será aplicado via CSS no body -->
+
+     <!-- Cabeçalho Fixo -->
+     <header class="header-anual">
+         <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a> <!-- Link para voltar para a página de seleção -->
+         <h1>Leitura do Dia</h1> <!-- Título ATUALIZADO para "Leitura do Dia" -->
+         <!-- O espaço restante do flexbox fica vazio -->
+     </header>
+
+
+    <!-- Container onde os botões de dias serão inseridos pelo JavaScript -->
+    <div class="anual-grid-container" id="anual-days-grid">
+        <!-- Os botões dos dias (1 a 365) serão gerados aqui pelo JS -->
+        <p style='color:white; text-align:center; grid-column: 1 / -1;'>Carregando dias...</p> <!-- Placeholder - usa grid-column para ocupar todas as colunas -->
+    </div>
+
+    <!-- Barra de Navegação Inferior (Copie de outras páginas se quiser) -->
+     <footer class="bottom-nav">
+          <a href="#" class="nav-item">
+              <i class="fas fa-book"></i>
+              <span>Leitura</span>
+          </a>
+          <a href="#" class="nav-item">
+              <i class="fas fa-microphone-alt"></i>
+              <span>Áudio</span>
+          </a>
+          <a href="#" class="nav-item active"> <!-- Marca 'Plano' ou 'Estudo' como ativo visualmente -->
+              <i class="fas fa-cube"></i> <!-- Ícone genérico -->
+              <span>Plano</span> <!-- Exemplo de texto -->
+          </a>
+      </footer>
+
+    <!-- Link para o JavaScript - O script.js será atualizado -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* --- START OF FILE palavra-do-dia.css --- */
+html, body {
+    background-color: #1a1a1a; 
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: 60px; /* Altura do cabeçalho */
+    padding-bottom: 80px; /* Altura do rodapé */
+}
+
+/* Fundo da Bíblia Digital (copiado do quiz.css ou style.css) */
+body::before {
+    content: ''; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-image: url('/images/background.jpg'); /* Caminho corrigido */
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1; 
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior (Padrão - header-padrao ou header-quiz) */
+.header-padrao { /* Seletor para o header padrão */
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95); 
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.header-padrao .header-inner { /* Estilo interno do header padrão */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+.back-arrow, .home-button { /* Botões de voltar e home do header */
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+.back-arrow:hover, .home-button:hover {
+    color: #C6A66C; 
+}
+.header-padrao h1 { /* Título do header */
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+
+/* --- Container Principal da Palavra do Dia --- */
+.palavra-do-dia-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 20px 15px; 
+    background-color: rgba(30, 0, 0, 0.95); 
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espaçamento entre os elementos */
+}
+
+.palavra-date {
+    font-size: 1.2em;
+    color: #C6A66C; /* Dourado */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.content-card { /* Card interno para agrupar título, imagem, áudio e texto */
+    background-color: #420d04; /* Fundo vinho mais escuro */
+    border: 1px solid #C6A66C;
+    border-radius: 10px;
+    padding: 20px;
+    width: calc(100% - 40px); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Espaçamento entre os elementos internos do card */
+}
+
+.palavra-title {
+    font-size: 1.5em;
+    color: #fff;
+    margin: 0;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.palavra-image-container {
+    width: 100%;
+    max-width: 300px; /* Tamanho máximo da imagem */
+    height: auto;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.palavra-image {
+    width: 100%;
+    height: auto;
+    display: block; /* Remove espaço extra abaixo da imagem */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.audio-player-wrapper {
+    width: 100%;
+    /* margin-top: 15px; */
+}
+
+#palavra-do-dia-audio-player {
+    width: 100%;
+    max-width: 100%; /* Garante que o player não exceda o container */
+    background-color: #2c2c2c;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.palavra-text-content {
+    width: 100%;
+    text-align: justify; /* Justifica o texto para melhor leitura */
+    color: #ccc;
+    font-size: 1em;
+    line-height: 1.6;
+}
+.palavra-text-content p {
+    margin-bottom: 1em; /* Espaçamento entre parágrafos */
+}
+
+/* Estilos para o botão de download (copiados de script.js) */
+.audio-action-button {
+    background-color: #4CAF50; /* Verde para download */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+    margin-top: 10px;
+}
+
+.audio-action-button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.audio-action-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.audio-action-button.downloaded { 
+    background-color: #007bff; /* Azul para indicar baixado */
+}
+
+.download-status {
+    margin-left: 10px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+
+/* Barra de Navegação Inferior (Padrão - bottom-nav) */
+.bottom-nav {
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 0; 
+    border-top: 1px solid rgba(66, 13, 4, 0.9); 
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3); 
+    z-index: 100; 
+    height: 80px; 
+}
+.bottom-nav .footer-inner {
+    display: flex; 
+    justify-content: space-around; 
+    padding: 10px 15px; 
+    width: 100%; 
+    max-width: 480px; 
+    box-sizing: border-box;
+}
+.nav-item {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-decoration: none; 
+    color: #d7ccc8; 
+    font-size: 0.8em; 
+    font-weight: bold; 
+    padding: 5px; 
+}
+.nav-item i {
+    font-size: 1.4em; 
+    margin-bottom: 5px; 
+}
+.nav-item.active {
+    color: #C6A66C; 
+}
+
+/* Media Query para Telas Menores (Dispositivos Móveis) */
+@media (max-width: 500px) {
+    html, body {
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        padding-bottom: 70px; /* Ajustado para mobile */
+    }
+    .header-padrao { height: 60px; }
+    .header-padrao .header-inner { padding: 10px 15px; }
+
+    .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+    .header-padrao h1 { font-size: 1.1em; }
+    
+    .palavra-do-dia-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%; 
+        margin-left: 0; 
+        margin-right: 0;
+        padding-left: 15px; 
+        padding-right: 15px;
+        border-radius: 0; 
+        box-shadow: none; 
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .palavra-do-dia-container { margin-top: 15px; margin-bottom: 15px; }
+
+    .palavra-date { font-size: 1em; margin-bottom: 10px; }
+    .palavra-title { font-size: 1.3em; }
+    .palavra-image-container { max-width: 250px; } /* Imagem menor em mobile */
+    .palavra-text-content { font-size: 0.9em; }
+
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+}
+/* --- END OF FILE palavra-do-dia.css --- */

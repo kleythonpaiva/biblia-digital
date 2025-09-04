@@ -1,0 +1,62 @@
+/* --- START OF FILE splash.css --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background-color: #000;
+    color: #fff;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+.splash-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    /* --- ALTERAÇÕES AQUI --- */
+    /* Opcional: Controla a largura máxima do container para a imagem */
+    max-width: 400px; /* Ajuste para o tamanho máximo do seu "card" */
+    margin: 0 auto; /* Centraliza o container */
+    /* --- FIM DAS ALTERAÇÕES --- */
+}
+
+.splash-image-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    /* --- ALTERAÇÕES AQUI --- */
+    width: 100%; /* Faz o link ocupar toda a largura disponível do container */
+    /* --- FIM DAS ALTERAÇÕES --- */
+}
+
+.splash-logo-image {
+    display: block;
+    max-width: 100%; /* A imagem vai ocupar 100% da largura do seu link/container */
+    height: auto;
+    margin: 0 auto;
+    /* --- ALTERAÇÕES AQUI --- */
+    /* Remova quaisquer 'width' ou 'height' fixos que possam existir */
+    /* width: 100%; /* Garante que a imagem preencha a largura do link */
+    /* --- FIM DAS ALTERAÇÕES --- */
+}
+/* --- END OF FILE splash.css --- */

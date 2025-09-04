@@ -1,0 +1,228 @@
+/* --- START OF FILE musicas.css --- */
+html {
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO */
+    padding-top: 60px; /* Altura do cabeçalho */
+    /* ESPAÇAMENTO PARA A BARRA INFERIOR FIXA */
+    padding-bottom: 80px; /* Altura do rodapé */
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-musicas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); 
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-musicas .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.header-musicas .back-arrow {
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.header-musicas .back-arrow:hover {
+    color: #C6A66C; 
+}
+
+.header-musicas h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+/* Estilo do Botão Home */
+.home-button {
+    color: #fff;
+    font-size: 1.2em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C;
+}
+
+/* Container "Em Construção" (reutilizado o estilo do devocional) */
+.under-construction-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 40px 20px; 
+    
+    background-color: rgba(30, 0, 0, 0.95); 
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+
+.under-construction-container .construction-icon {
+    font-size: 4em; 
+    color: #C6A66C; 
+    margin-bottom: 20px;
+}
+
+.under-construction-container h2 {
+    font-size: 1.8em;
+    color: #C6A66C; 
+    margin-bottom: 10px;
+}
+
+.under-construction-container p {
+    font-size: 1em;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* Barra de Navegação Inferior (copiada de read-chapter.css ou study.css) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-top: 1px solid rgba(66, 13, 4, 0.9);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    height: 80px;
+}
+
+.bottom-nav .footer-inner {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 15px;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #d7ccc8;
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.nav-item i {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #C6A66C; 
+}
+
+
+/* Media Query */
+@media (max-width: 500px) {
+    html, body {
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        padding-bottom: 70px; 
+    }
+    .header-musicas { height: 60px; }
+    .header-musicas .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .header-musicas .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-musicas h1 { font-size: 1.1em; }
+
+    /* Container em mobile voltam a ser full-width */
+    .under-construction-container,
+    .centered-content-wrapper,
+    .bottom-nav .footer-inner { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .under-construction-container { margin-top: 15px; margin-bottom: 15px; } 
+
+    .bottom-nav { padding: 0; } 
+    .nav-item { font-size: 0.7em; padding: 3px; }
+    .nav-item i { font-size: 1.2em; margin-bottom: 3px; }
+}
+/* --- END OF FILE musicas.css --- */

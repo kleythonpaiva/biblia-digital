@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Jogo do Cristão</title>
+    <!-- Link para o CSS principal da página do quiz -->
+    <link rel="stylesheet" href="css/quiz.css"> 
+    <!-- Link para o Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-quiz">
+        <div class="centered-content-wrapper header-inner">
+            <a href="selection.html" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Jogo do Cristão</h1>
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal do Jogo -->
+    <div class="quiz-game-container">
+        <!-- Tela Inicial do Jogo -->
+        <div id="start-screen" class="game-screen active">
+            <h2 class="game-title">Bem-vindo ao Jogo do Cristão!</h2>
+            <p class="game-description">Teste seus conhecimentos bíblicos e mostre o quanto você sabe!</p>
+            <input type="text" id="player-name-input" placeholder="Digite seu nome (para o Rank)" maxlength="20">
+            <button id="start-game-button" class="game-button">INICIAR JOGO</button>
+            <button id="show-rank-button" class="game-button secondary-button">RANK ATUAL</button>
+        </div>
+
+        <!-- Tela do Jogo (Perguntas e Opções) -->
+        <div id="game-screen" class="game-screen">
+            <div class="game-header">
+                <div class="score-display">
+                    <span id="current-score">Pontos: 0</span>
+                    <span id="question-counter">Pergunta 1</span>
+                </div>
+                <div class="timer-display">
+                    <span id="timer">40s</span>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <p id="question-text"></p>
+                <div class="options-grid">
+                    <button class="option-button" id="option-a" data-option="A"></button>
+                    <button class="option-button" id="option-b" data-option="B"></button>
+                    <button class="option-button" id="option-c" data-option="C"></button>
+                    <button class="option-button" id="option-d" data-option="D"></button>
+                </div>
+            </div>
+
+            <div class="help-options">
+                <button id="help-50-50" class="help-button"><i class="fas fa-percent"></i></button>
+                <button id="help-skip" class="help-button"><i class="fas fa-forward"></i></button>
+                <button id="help-audience" class="help-button"><i class="fas fa-users"></i></button>
+            </div>
+        </div>
+
+        <!-- Tela Final do Jogo -->
+        <div id="end-screen" class="game-screen">
+            <h2 id="final-message" class="game-title"></h2>
+            <p id="final-score" class="game-description"></p>
+            <button id="restart-game-button" class="game-button">JOGAR NOVAMENTE</button>
+            <button id="back-to-menu-button" class="game-button secondary-button">VOLTAR AO MENU</button>
+        </div>
+
+        <!-- Tela de Rank -->
+        <div id="rank-screen" class="game-screen">
+            <h2 class="game-title">Rank Semanal</h2>
+            <div id="rank-list" class="rank-list">
+                <p>Carregando Rank...</p>
+            </div>
+            <button id="back-from-rank-button" class="game-button secondary-button">VOLTAR</button>
+        </div>
+    </div>
+
+    <!-- O RODAPÉ (FOOTER) FOI REMOVIDO DESTE ARQUIVO -->
+
+    <!-- Link para o JavaScript do jogo -->
+    <script src="js/quiz.js"></script>
+    <!-- Link para o JavaScript principal (script.js - para funções globais) -->
+    <script src="js/script.js"></script> 
+</body>
+</html>

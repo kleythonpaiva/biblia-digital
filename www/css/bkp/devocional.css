@@ -1,0 +1,181 @@
+/* --- START OF FILE devocional.css --- */
+html {
+    background-color: #1a1a1a; 
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* ESPAÇAMENTO PARA O CABEÇALHO FIXO */
+    padding-top: 60px; /* Altura do cabeçalho */
+    /* Espaçamento inferior, já que não tem rodapé */
+    padding-bottom: 20px; 
+}
+
+/* A IMAGEM DE FUNDO FIXA (PSEUDO-ELEMENTO) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/biblia/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* CLASSE REUTILIZÁVEL PARA CENTRALIZAR CONTEÚDO */
+.centered-content-wrapper {
+    max-width: 480px; /* Largura para o conteúdo centralizado */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Fixo Superior */
+.header-devocional {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(30, 0, 0, 0.95); /* Cor de fundo padrão dos headers */
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-devocional .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.header-devocional .back-arrow {
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.header-devocional .back-arrow:hover {
+    color: #C6A66C; /* Dourado suave no hover */
+}
+
+.header-devocional h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+/* Estilo do Botão Home */
+.home-button {
+    color: #fff;
+    font-size: 1.2em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C; /* Dourado suave no hover */
+}
+
+/* Container "Em Construção" */
+.under-construction-container {
+    max-width: 480px; 
+    margin: 10px auto; /* Espaçamento reduzido do cabeçalho */
+    padding: 40px 20px; /* Padding interno generoso */
+    
+    background-color: rgba(30, 0, 0, 0.95); /* Fundo semi-transparente */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Sombra para o efeito flutuante */
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o conteúdo (ícone, títulos) */
+    text-align: center;
+}
+
+.under-construction-container .construction-icon {
+    font-size: 4em; /* Tamanho grande para o ícone */
+    color: #C6A66C; /* Dourado suave */
+    margin-bottom: 20px;
+}
+
+.under-construction-container h2 {
+    font-size: 1.8em;
+    color: #C6A66C; /* Dourado suave */
+    margin-bottom: 10px;
+}
+
+.under-construction-container p {
+    font-size: 1em;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+
+/* Media Query */
+@media (max-width: 500px) {
+    html, body {
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        padding-bottom: 15px; /* Menor padding em mobile sem footer */
+    }
+    .header-devocional { height: 60px; }
+    .header-devocional .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .header-devocional .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-devocional h1 { font-size: 1.1em; }
+
+    /* Container em mobile voltam a ser full-width */
+    .under-construction-container,
+    .centered-content-wrapper { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .under-construction-container { margin-top: 15px; margin-bottom: 15px; } /* Ajuste margem do conteúdo em mobile */
+
+    .under-construction-container .construction-icon { font-size: 3.5em; }
+    .under-construction-container h2 { font-size: 1.5em; }
+    .under-construction-container p { font-size: 0.9em; }
+}
+/* --- END OF FILE devocional.css --- */

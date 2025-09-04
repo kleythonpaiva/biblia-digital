@@ -1,0 +1,534 @@
+/* --- START OF FILE annual-day-reading.css --- */
+
+/* Estilos para o elemento raiz HTML */
+html {
+    background-color: #1a1a1a; 
+}
+
+/* Estilos básicos para o corpo da página */
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: 100px; /* Altura do footer */ 
+}
+
+/* Pseudo-elemento para a imagem de fundo fixa e desfocada */
+body::before {
+    content: ''; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-image: url('/images/background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.7);
+    filter: blur(5px);
+    z-index: -1; 
+}
+
+/* Classe reutilizável para centralizar o conteúdo em uma largura específica em telas maiores */
+.centered-content-wrapper {
+    max-width: 480px; 
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilos para o Cabeçalho Fixo Superior da Página */
+.header-annual-day {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    background-color: rgba(30, 0, 0, 0.95);
+    color: #fff;
+    z-index: 100;
+    box-sizing: border-box;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header-annual-day .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para a seta de voltar */
+.back-arrow { 
+    color: #fff;
+    font-size: 1.5em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.back-arrow:hover {
+    color: #C6A66C; 
+}
+
+/* Estilo para o Título Principal do Cabeçalho */
+.header-annual-day h1 {
+    font-size: 1.2em;
+    margin: 0;
+    flex-grow: 1; 
+    text-align: center;
+}
+
+/* Estilo do Botão Home */
+.home-button { 
+    color: #fff;
+    font-size: 1.2em; 
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.home-button:hover {
+    color: #C6A66C;
+}
+
+
+/* Container Principal para o Conteúdo do Dia Anual */
+.annual-day-content-container {
+    max-width: 480px; 
+    margin: 10px auto; 
+    padding: 20px 15px;
+    
+    background-color: rgba(30, 0, 0, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+/* Título do Capítulo dentro da Leitura do Dia Anual */
+.annual-chapter-title {
+    font-size: 1.3em;
+    color: #C6A66C; 
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilo para cada verso */
+.verse {
+    background-color: #2c2c2c;
+    color: #fff;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    line-height: 1.6;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.verse:hover {
+    background-color: #3a3a3a;
+}
+
+.verse-number {
+    font-weight: bold;
+    color: #C6A66C; 
+    margin-right: 8px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.verse-text {
+    flex-grow: 1;
+}
+
+/* Estilo para o verso SELECIONADO/HIGHLIGHTED */
+.verse.highlighted {
+    background-color: rgba(66, 13, 4, 0.8);
+    border-color: #C6A66C; 
+    box-shadow: 0 0 8px rgba(198, 166, 108, 0.3); 
+}
+
+.verse.highlighted .verse-number {
+     color: #C6A66C; 
+}
+
+/* Ícone de marcador do verso */
+.verse-bookmark {
+    color: #555;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+ .verse.bookmarked .verse-bookmark {
+    color: #C6A66C; 
+ }
+
+/* Estilos para a Seção e Botão Marcar como Lido */
+.mark-as-read-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px; 
+    margin-top: 10px; 
+    border-top: 1px solid rgba(66, 13, 4, 0.5); 
+}
+
+.mark-button {
+    background-color: #b71c1c;
+    color: #fff;
+    border: 1px solid #C6A66C;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content; 
+}
+
+.mark-button:hover {
+    background-color: #7f0000;
+    box-shadow: 0 0 10px rgba(198, 166, 108, 0.5);
+}
+
+.mark-button.marked {
+    background-color: #4CAF50;
+    border-color: #C6A66C;
+    cursor: default;
+}
+.mark-button.marked:hover {
+    background-color: #4CAF50;
+    box-shadow: none;
+}
+
+.status-message {
+    font-size: 0.9em;
+    color: #ccc;
+    text-align: center;
+}
+.status-message.success {
+    color: #C6A66C; 
+}
+.status-message.error {
+    color: red;
+}
+
+
+/* Estilos para o Player de Áudio na Leitura do Dia Anual */
+.audio-player-section {
+    padding: 15px 0;
+    background-color: rgba(66, 13, 4, 0.9);
+    border-radius: 8px;
+    margin: 15px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    color: #fff;
+}
+
+.audio-player-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0 15px;
+    position: relative;
+}
+
+.play-button-container {
+     flex-shrink: 0;
+     margin-right: 15px;
+}
+
+.play-pause-icon-annual-day { /* Classe específica para este player */
+    font-size: 3em;
+    color: #C6A66C; 
+    cursor: pointer;
+}
+
+.track-info {
+    flex-grow: 1;
+    margin-right: 15px;
+}
+
+.track-title { /* Globalmente para player de áudio */
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+}
+#audio-track-title-annual-day { /* ID específico para o título aqui */
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.track-subtitle {
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.player-controls { /* Globalmente para player de áudio */
+    flex-shrink: 0;
+    font-size: 1.2em;
+    color: #C6A66C; 
+}
+.player-controls i { /* Globalmente para player de áudio */
+    margin-left: 15px;
+    cursor: pointer;
+}
+.volume-icon-annual-day, .loop-icon-annual-day, .settings-icon-annual-day { /* Classes específicas para ícones aqui */
+     /* herdado de .player-controls i, mas pode ser ajustado se necessário */
+}
+
+#bible-audio-annual-day { display: none; }
+
+.progress-bar-area-annual-day { /* Classe específica para este player */
+    width: 100%;
+    padding: 10px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-bar-container { /* Globalmente para player de áudio */
+    width: 100%;
+    height: 5px;
+    background-color: #555;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-annual-day { /* Classe específica para este player */
+    height: 100%;
+    width: 0%;
+    background-color: #C6A66C; 
+    border-radius: 5px;
+}
+
+.time-display { /* Globalmente para player de áudio */
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: #ccc;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+.current-time-annual-day, .total-time-annual-day { /* Classes específicas para tempo aqui */
+    /* herdado de .time-display */
+}
+
+
+/* Botão Flutuante */
+.floating-study-button {
+    position: fixed;
+    bottom: 20px; /* Mais próximo da borda inferior sem o rodapé */
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(183, 28, 28, 0.9), rgba(127, 0, 0, 0.9));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.floating-study-button.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.floating-study-button i {
+    margin-right: 10px;
+}
+
+
+/* Media Query */
+@media (max-width: 500px) {
+    html, body {
+        height: 100%;
+    }
+    body { 
+        padding-top: 60px; 
+        padding-bottom: 70px; /* Aumentado para dar espaço suficiente para o botão "Marcar como Lido" + espaço extra */
+    }
+    .header-annual-day { height: 60px; }
+    .header-annual-day .header-inner { padding: 10px 15px; }
+
+    /* Tamanhos dos botões em mobile */
+    .back-arrow { font-size: 1.3em; }
+    .home-button { font-size: 1.1em; }
+
+    .header-annual-day h1 { font-size: 1.1em; }
+
+    /* Container e wrappers em mobile voltam a ser full-width */
+    .annual-day-content-container,
+    .centered-content-wrapper { 
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: rgba(30, 0, 0, 0.95);
+    }
+    .annual-day-content-container { margin-top: 15px; margin-bottom: 15px; }
+
+    /* Ajustes para o botão Marcar como Lido em mobile */
+    .mark-button {
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+
+    /* Ajuste do botão flutuante em mobile */
+    .floating-study-button {
+        bottom: 20px; 
+        padding: 12px 20px;
+        font-size: 0.9em;
+    }
+}
+/* --- END OF FILE annual-day-reading.css --- */Você identificou o problema perfeitamente! A imagem mostra que o título do cabeçalho da página `annual-day-reading.html` já exibe a faixa completa da leitura (ex: "DIA 62: Números 18 ao 20"), mas o título interno no corpo da página ainda mostra apenas o primeiro capítulo (ex: "Números 18"). Além disso, o objetivo é conseguir reproduzir o áudio para *todos* os capítulos da leitura do dia.
+
+Isso requer um ajuste no `script.js` para gerenciar uma "playlist" de áudios e ajustar como os títulos de capítulo são exibidos.
+
+Vamos lá!
+
+### **Análise do Problema e Solução Proposta:**
+
+1.  **Título de Capítulo Duplicado/Incompleto:**
+    *   **Problema:** O `script.js` atualmente insere um `<h2>` para *cada* capítulo na leitura do dia, mesmo que a leitura seja contínua. Por exemplo, para "Números 18 ao 20", ele adiciona `<h2>Números 18</h2>`, `<h2>Números 19</h2>`, `<h2>Números 20</h2>`.
+    *   **Solução:** Mudar a lógica para que ele insira um `<h2>` apenas para o *início de cada faixa de leitura* do plano anual. Por exemplo, se o plano diz "Números 18-20", ter apenas um título "Números 18-20" para aquela seção, e não um para cada capítulo individual.
+
+2.  **Áudio para Vários Capítulos (Playlist):**
+    *   **Problema:** O player de áudio na `annual-day-reading.html` foi configurado para tocar um único MP3 (como em `read-chapter.html`). Para múltiplos capítulos, ele precisa de uma lista de MP3s para tocar em sequência.
+    *   **Solução:** Implementar uma "playlist" em JavaScript. O player irá carregar e tocar os capítulos um após o outro.
+        *   Manter um array (`audioPlaylist`) com os caminhos dos MP3s para o dia atual.
+        *   Manter um índice (`currentAudioIndex`) para saber qual MP3 está tocando.
+        *   Quando um áudio terminar (`ended` event), carregar e tocar o próximo áudio na lista.
+        *   Atualizar o título do player (`#audio-track-title-annual-day`) para mostrar o capítulo que está sendo reproduzido.
+        *   O botão de loop deve fazer o loop da **playlist inteira**.
+
+---
+
+### **1. Arquivo: `/home/kleytonpaiva/annual-day-reading.html` (Nenhuma Alteração Necessária no HTML)**
+
+A estrutura do player de áudio já está no lugar com IDs/classes separadas, o que é ótimo para o JavaScript.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Digital - Leitura do Dia Anual</title> <!-- Título será atualizado pelo JS -->
+    <!-- Link para o CSS desta página -->
+    <link rel="stylesheet" href="css/annual-day-reading.css"> 
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="header-annual-day">
+        <!-- Wrapper interno para centralizar o conteúdo do cabeçalho -->
+        <div class="centered-content-wrapper header-inner">
+            <!-- Seta de Voltar -->
+            <a href="anual.html" id="back-to-annual-plan" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <!-- Título da Página (será "DIA X: Livro CapX") -->
+            <h1 id="annual-day-header-title">Carregando Dia...</h1> 
+            <!-- Botão Home -->
+            <a href="selection.html" class="home-button"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+
+    <!-- Container Principal para o Conteúdo do Dia Anual -->
+    <div class="annual-day-content-container" id="annual-day-content">
+        <!-- O conteúdo da leitura do dia será adicionado aqui pelo JavaScript -->
+        <p>Carregando leitura do dia...</p> <!-- Placeholder inicial -->
+
+        <!-- Seção do Player de Áudio (Customizado) -->
+        <div class="audio-player-section">
+            <div class="audio-player-card">
+                <div class="play-button-container">
+                    <i class="fas fa-play-circle play-pause-icon-annual-day"></i> <!-- ID/classe diferente para evitar conflito com read-chapter -->
+                </div>
+                <div class="track-info">
+                    <div class="track-title" id="audio-track-title-annual-day">Narração Completa</div>
+                    <div class="track-subtitle">Narração em Português</div>
+                </div>
+                <div class="player-controls">
+                     <i class="fas fa-volume-up volume-icon-annual-day"></i>
+                     <i class="fas fa-redo-alt loop-icon-annual-day"></i>
+                     <i class="fas fa-cog settings-icon-annual-day"></i>
+                </div>
+                 <audio id="bible-audio-annual-day" type="audio/mpeg"></audio>
+                 <div class="progress-bar-area-annual-day">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-annual-day"></div>
+                    </div>
+                 </div>
+                 <div class="time-display">
+                     <span class="current-time-annual-day">0:00</span>
+                     <span class="total-time-annual-day">0:00</span>
+                 </div>
+            </div>
+        </div>
+        <!-- FIM Seção do Player de Áudio -->
+
+        <!-- Seção do Botão Marcar como Lido -->
+        <div class="mark-as-read-section">
+            <button id="markAsReadButton" class="mark-button">
+                <i class="fas fa-check-circle"></i> Marcar como Lido
+            </button>
+            <span id="readStatusMessage" class="status-message"></span>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante (será mostrado/oculto pelo JS) -->
+    <button class="floating-study-button">
+         <i class="fas fa-book-open"></i> <span class="button-text">Estudar Seleção</span>
+    </button>
+
+    <!-- O RODAPÉ (FOOTER) FOI REMOVIDO DESTE ARQUIVO -->
+
+    <!-- Link para o JavaScript principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>
